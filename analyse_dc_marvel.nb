@@ -1,0 +1,1767 @@
+Notebook[{Cell[
+CellGroupData[{Cell[
+TextData[{"Projet"," ","Cin\[EAcute]ma",StyleBox[
+RowBox[{" "," ",":"}]],"\n","Analyse"," ","Box","-","Office"," ","DC"," ","vs"," ","Marvel"}],
+"Title",FontSize -> 72,ExpressionUUID -> "5d19e879-c0ed-4786-a94d-b01b4349dade"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Sommaire",StyleBox[RowBox[{" ",":"," "}]]}],"Section",ExpressionUUID -> "83b46f59-894a-40cc-beec-9e9d9a5d628b"],Cell[
+CellGroupData[
+{Cell[
+"\<Introduction\>","Item",ExpressionUUID -> "2d9681bb-f7bf-4588-9d6c-870832e8a05e"],Cell[
+TextData[
+{"Base"," ","de"," ","donn\[EAcute]es",StyleBox[RowBox[{" "," "}]]}],"Item",ExpressionUUID -> "7a56e2bf-3aba-4970-aa42-ab77976fe059"],Cell[
+TextData[
+{"Les"," ","supers","-","heros"}],"Item",ExpressionUUID -> "952c167c-bbdc-40b0-b135-6eee56210d5a"],Cell[
+TextData[
+{"Succ\[EGrave]s"," ","ou"," ","\[EAcute]chec",StyleBox[RowBox[{" ","?"}]]}],"Item",
+ExpressionUUID -> "d85db710-e4dc-4f02-ae46-d52a3ecfbe79"],Cell[
+"\<Profit\>","Item",
+ExpressionUUID -> "5e4da8ca-4445-4432-84cc-e34224078f4f"],Cell[
+TextData[{"Corr\[EAcute]lation"," "}],
+"Item",ExpressionUUID -> "64b1a80c-1794-4ec3-bbe2-cd4d6ec55940"],Cell[
+TextData[{"Sans"," ","suite"}],
+"Item",ExpressionUUID -> "ec00fcab-fa5b-492d-92a4-ff8394da89f4"]},Open],ExpressionUUID -> "fe50889e-1482-4225-befc-8bd828db20ef"]},
+Open],ExpressionUUID -> "274e3f06-57e3-46dc-939f-5d7dbdab291d"]},Open],ExpressionUUID -> "f6df30a7-f6a4-446c-9cc4-78bcceb10e92"],Cell[
+CellGroupData[
+{Cell[
+"\<Introduction\>","Title",ExpressionUUID -> "5d4bec8e-a950-4dc8-a184-024f9cc2e2d4"],Cell[
+TextData[
+{"Avec"," ","une"," ","base"," ","de"," ","donn\[EAcute]es"," ","couvrant"," ","une"," ","large"," ","gamme"," ","d'informations"," ","sur"," ","les"," ","films"," ","de"," ","Marvel"," ","et"," ","DC"," ","Comics",StyleBox[
+RowBox[{","," "}]],"allant"," ","de"," ","1978"," ","\[AGrave]"," ","2024",StyleBox[
+RowBox[{","," "}]],"ainsi"," ","que"," ","des"," ","chiffres"," ","cl\[EAcute]"," ","associ\[EAcute]s",StyleBox[
+RowBox[{","," "}]],"mon"," ","analyse"," ","se"," ","concentrera"," ","sur"," ","l'\[EAcute]valuation"," ","des"," ","performances"," ","individuelles",StyleBox[
+RowBox[{","," "}]],"des"," ","distributeurs"," ","et"," ","m\[EHat]me"," ","des"," ","franchises"," ","elles","-","m\[EHat]mes",StyleBox[
+RowBox[{"."," "}]],"L'objectif"," ","est"," ","d'examiner"," ","de"," ","mani\[EGrave]re"," ","approfondie"," ","les"," ","tendances"," ","et"," ","les"," ","\[EAcute]volutions"," ","des"," ","performances"," ","des"," ","films"," ","au"," ","fil"," ","du"," ","temps",StyleBox[
+RowBox[{","," "}]],"en"," ","mettant"," ","en"," ","lumi\[EGrave]re"," ","les"," ","facteurs"," ","cl\[EAcute]"," ","qui"," ","influencent"," ","leur"," ","succ\[EGrave]s"," ","ou"," ","leur"," ","\[EAcute]chec","."}],
+"Text",ExpressionUUID -> "c918218b-a8a8-408e-b392-6aba99d241be"]},Open],ExpressionUUID -> "c5676a73-d910-4a33-bfc2-d0b1087629d1"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Base"," ","de"," ","donn\[EAcute]es"}],"Title",ExpressionUUID -> "25ed6f94-6c0b-4152-a81d-413b0866c688"],Cell[
+BoxData[
+RowBox[{RowBox[{"data"," ","="," ",RowBox[{"Import","[",RowBox[{"\"Base/dc_marvel_movie_performance-1.csv\"",","," ","\"Data\"",","," ",RowBox[
+{"\"HeaderLines\"","\[Rule]","1"}]}],"]"}]}],";"}]],"Input",CellLabel -> "In[1]:= ",
+ExpressionUUID -> "62de935e-2e6a-4193-8b64-9d43e603cb63"]},Open],ExpressionUUID -> "eb7a05a5-bf26-4d84-a1d0-96162472a0eb"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Les"," ","super","-","h\[EAcute]ros",StyleBox[RowBox[{" "," "}]]}],
+"Title",ExpressionUUID -> "550d6699-e5d6-4bd4-aab1-0102dd638246"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"Manipulate","[","\n"," ",RowBox[{RowBox[{"Module","[",RowBox[
+{RowBox[{"{","filteredData","}"}],",","\n","  ",RowBox[{RowBox[{"filteredData"," ","="," ",RowBox[
+{"Select","[",RowBox[{"data",","," ",RowBox[{RowBox[{"StringContainsQ","[",RowBox[
+{RowBox[{"#","[",RowBox[{"[","14","]"}],"]"}],","," ","selectedFilm"}],"]"}]," ","&"}]}],"]"}]}],";","\n","  ",RowBox[
+{"Grid","[",RowBox[{RowBox[{"Prepend","[",RowBox[{RowBox[{"filteredData","[",RowBox[
+{"[",RowBox[{"All",","," ",RowBox[{"{",RowBox[{"1",","," ","2",","," ",RowBox[{"-","1"}]}],"}"}]}],"]"}],"]"}],","," ",RowBox[
+{"{",RowBox[{"\"Nom du film\"",","," ","\"Date de sortie\"",","," ","\"R\[EAcute]sultat\""}],"}"}]}],"]"}],","," ",RowBox[
+{"Frame"," ","\[Rule]"," ","All"}]}],"]"}]}]}],"\n","  ","]"}],",","\n"," ",RowBox[
+{"{",RowBox[{RowBox[{"{",RowBox[{"selectedFilm",","," ","\"Superman\""}],"}"}],","," ",RowBox[
+{"{",RowBox[{"\"Superman\"",","," ","\"Batman\"",","," ","\"Thor\"",",","\"Avengers\"",",","\"X-Men\""}],"}"}]}],"}"}],",","\n"," ",RowBox[
+{"FrameLabel"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"None",","," ","None"}],"}"}]}]}],"\[NonBreakingSpace]","\n","]"}]],
+"Input",CellLabel -> "In[79]:= ",ExpressionUUID -> "9ea622af-2eb4-407e-8b95-f805aea6c224"],Cell[
+BoxData[
+TagBox[StyleBox[DynamicModuleBox[{Set[selectedFilm$$,"X-Men"],Set[Typeset`show$$,
+True],Set[Typeset`bookmarkList$$,{}],Set[Typeset`bookmarkMode$$,"Menu"],Typeset`animator$$,Set[
+Typeset`animvar$$,1],Set[Typeset`name$$,"\"untitled\""],Set[Typeset`specs$$,{{{Hold[
+selectedFilm$$],"Superman"},{"Superman","Batman","Thor","Avengers","X-Men"},ControlType -> SetterBar}}],Set[
+Typeset`size$$,Automatic],Set[Typeset`update$$,0],Set[Typeset`initDone$$,False],Set[
+Typeset`skipInitDone$$,True]},DynamicBox[Manipulate`ManipulateBoxes[1,StandardForm,
+RuleDelayed["Variables",{Set[selectedFilm$$,"Superman"]}],RuleDelayed["ControllerVariables",
+{}],RuleDelayed["OtherVariables",{Typeset`show$$,Typeset`bookmarkList$$,Typeset`bookmarkMode$$,Typeset`animator$$,Typeset`animvar$$,Typeset`name$$,Typeset`specs$$,Typeset`size$$,Typeset`update$$,Typeset`initDone$$,Typeset`skipInitDone$$}],
+RuleDelayed["Body",Module[{filteredData$},CompoundExpression[Set[filteredData$,Select[
+data,Function[StringContainsQ[Part[Slot[1],14],selectedFilm$$]]]],Grid[Prepend[Part[
+filteredData$,All,{1,2,-1}],{"Nom du film","Date de sortie","R\[EAcute]sultat"}],
+Frame -> All]]]],RuleDelayed["Specifications",{{{selectedFilm$$,"Superman"},{"Superman","Batman","Thor","Avengers","X-Men"}}}],
+RuleDelayed["Options",{FrameLabel -> {None,None}}],RuleDelayed["DefaultOptions",{}]],
+SingleEvaluation -> True],RuleDelayed[DynamicModuleValues,{}],RuleDelayed[Deinitialization,
+None],RuleDelayed[UntrackedVariables,{Typeset`size$$}],SynchronousInitialization -> True,
+RuleDelayed[UnsavedVariables,{Typeset`initDone$$}],RuleDelayed[UndoTrackedVariables,
+{Typeset`show$$,Typeset`bookmarkMode$$}],ExpressionUUID -> "2151a0bc-bd8e-48d4-a5c3-26d2eb978d49"],
+"Manipulate",Deployed -> True,StripOnInput -> False],Manipulate`InterpretManipulate[
+1]],StandardForm],"Output",CellLabel -> "Out[79]= ",ExpressionUUID -> "585866ea-882b-4ad7-9932-d9c10b87f7e0"]},
+Open],ExpressionUUID -> "fbb1d68a-4bcc-4853-8680-a979bd5ba75b"]},Open],ExpressionUUID -> "f88eab71-ca44-44a7-b7e0-d5262f1a0e32"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Succ\[EGrave]s"," ","ou"," ","\[EAcute]chec",StyleBox[RowBox[{" ","?"}]]}],
+"Title",ExpressionUUID -> "e40e8da2-d4f8-460c-9482-326cdafad50f"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"Manipulate","[","\n"," ",RowBox[{RowBox[{"Module","[",RowBox[
+{RowBox[{"{",RowBox[{"filteredData",","," ","successCount",","," ","failureCount",","," ","chartLabels"}],"}"}],",","\n","  ",RowBox[
+{RowBox[{"filteredData"," ","="," ",RowBox[{"Select","[",RowBox[{"data",","," ",RowBox[
+{RowBox[{"StringContainsQ","[",RowBox[{RowBox[{"#","[",RowBox[{"[","1","]"}],"]"}],","," ","selectedFilm"}],"]"}]," ","&"}]}],"]"}]}],";","\n","  ",RowBox[
+{"successCount"," ","="," ",RowBox[{"Count","[",RowBox[{RowBox[{"filteredData","[",RowBox[
+{"[",RowBox[{"All",","," ",RowBox[{"-","1"}]}],"]"}],"]"}],","," ","\"Success\""}],"]"}]}],";","\n","  ",RowBox[
+{"failureCount"," ","="," ",RowBox[{"Count","[",RowBox[{RowBox[{"filteredData","[",RowBox[
+{"[",RowBox[{"All",","," ",RowBox[{"-","1"}]}],"]"}],"]"}],","," ","\"Flop\""}],"]"}]}],";","\n","  ",RowBox[
+{"chartLabels"," ","="," ",RowBox[{"{",RowBox[{"successCount",","," ","failureCount"}],"}"}]}],";","\n","  ","\n","  ",RowBox[
+{"Grid","[",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"Grid","[",RowBox[{RowBox[{"Prepend","[",RowBox[
+{RowBox[{"filteredData","[",RowBox[{"[",RowBox[{"All",","," ",RowBox[{"{",RowBox[
+{"1",","," ","19"}],"}"}]}],"]"}],"]"}],","," ",RowBox[{"{",RowBox[{"\"Nom du film\"",","," ","\"Ann\[EAcute]e de sortie\""}],"}"}]}],"]"}],","," ",RowBox[
+{"Frame"," ","\[Rule]"," ","All"}]}],"]"}],"}"}],",","\n","    ",RowBox[{"{",RowBox[
+{"Column","[",RowBox[{RowBox[{"{","\n","       ",RowBox[{RowBox[{"PieChart","[",RowBox[
+{"chartLabels",","," ",RowBox[{"ChartLabels"," ","\[Rule]"," ",RowBox[{"Placed","[",RowBox[
+{"chartLabels",","," ","\"RadialCallout\""}],"]"}]}],","," ","\n","        ",RowBox[
+{"PlotLabel"," ","\[Rule]"," ","\"R\[EAcute]partition des films par succ\[EGrave]s et \[EAcute]chec\""}],","," ","\n","        ",RowBox[
+{"PlotTheme"," ","\[Rule]"," ","\"Scientific\""}],","," ",RowBox[{"ImageSize"," ","\[Rule]"," ","300"}],","," ",RowBox[
+{"ChartStyle"," ","\[Rule]"," ","\"Pastel\""}],",","\n","        ",RowBox[{"BaseStyle"," ","\[Rule]"," ",RowBox[
+{"{",RowBox[{RowBox[{"FontSize"," ","\[Rule]"," ","14"}],","," ",RowBox[{"FontWeight"," ","\[Rule]"," ","Bold"}]}],"}"}]}]}],"]"}],",","\n","       ",RowBox[
+{"SwatchLegend","["," ",RowBox[{"\"Pastel\"",","," ",RowBox[{"{",RowBox[{"\"Succ\[EGrave]s\"",","," ","\"Flop\""}],"}"}],","," ",RowBox[
+{"LegendLayout"," ","\[Rule]"," ","\"Row\""}]}],"]"}]}],"\n","     ","}"}],","," ",RowBox[
+{"Alignment"," ","\[Rule]"," ","Center"}]}],"]"}],"\n","    ","}"}]}],"}"}],"]"}]}]}],"\n","  ","]"}],",","\n",RowBox[
+{"{",RowBox[{RowBox[{"{",RowBox[{"selectedFilm",","," ","\"Superman\""}],"}"}],","," ",RowBox[
+{"{",RowBox[{"\"Superman\"",","," ","\"Batman\"",","," ","\"Thor\"",","," ","\"Iron Man\"",","," ","\"Blade\"",","," ","\n","    ","\"X-Men\"",","," ","\"Spider-Man\"",","," ","\"Daredevil\"",","," ","\"Hulk\"",","," ","\"Fantastic Four\"",","," ","\"Ghost Rider\"",","," ","\n","    ","\"Watchmen\"",","," ","\"Punisher\"",","," ","\"Green Lantern\"",","," ","\"Captain America\"",","," ","\"Guardians of the Galaxy\"",","," ","\n","    ","\"Ant-Man\"",","," ","\"Deadpool\"",","," ","\"Doctor Strange\""}],"}"}]}],"}"}],",","\n",RowBox[
+{"FrameLabel"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"None",","," ","None"}],"}"}]}]}],"\n","]"}]],
+"Input",CellLabel -> "In[3]:= ",ExpressionUUID -> "92784bf6-2b1e-4585-b9cd-f1d06a10eb03"],Cell[
+BoxData[
+TagBox[StyleBox[DynamicModuleBox[{Set[selectedFilm$$,"Ghost Rider"],Set[Typeset`show$$,
+True],Set[Typeset`bookmarkList$$,{}],Set[Typeset`bookmarkMode$$,"Menu"],Typeset`animator$$,Set[
+Typeset`animvar$$,1],Set[Typeset`name$$,"\"untitled\""],Set[Typeset`specs$$,{{{Hold[
+selectedFilm$$],"Superman"},{"Superman","Batman","Thor","Iron Man","Blade","X-Men","Spider-Man","Daredevil","Hulk","Fantastic Four","Ghost Rider","Watchmen","Punisher","Green Lantern","Captain America","Guardians of the Galaxy","Ant-Man","Deadpool","Doctor Strange"},ControlType -> PopupMenu}}],Set[
+Typeset`size$$,Automatic],Set[Typeset`update$$,0],Set[Typeset`initDone$$,False],Set[
+Typeset`skipInitDone$$,True]},DynamicBox[Manipulate`ManipulateBoxes[1,StandardForm,
+RuleDelayed["Variables",{Set[selectedFilm$$,"Superman"]}],RuleDelayed["ControllerVariables",
+{}],RuleDelayed["OtherVariables",{Typeset`show$$,Typeset`bookmarkList$$,Typeset`bookmarkMode$$,Typeset`animator$$,Typeset`animvar$$,Typeset`name$$,Typeset`specs$$,Typeset`size$$,Typeset`update$$,Typeset`initDone$$,Typeset`skipInitDone$$}],
+RuleDelayed["Body",Module[{filteredData$,successCount$,failureCount$,chartLabels$},
+CompoundExpression[Set[filteredData$,Select[data,Function[StringContainsQ[Part[Slot[
+1],1],selectedFilm$$]]]],Set[successCount$,Count[Part[filteredData$,All,-1],"Success"]],
+Set[failureCount$,Count[Part[filteredData$,All,-1],"Flop"]],Set[chartLabels$,{successCount$,failureCount$}],
+Grid[{{Grid[Prepend[Part[filteredData$,All,{1,19}],{"Nom du film","Ann\[EAcute]e de sortie"}],
+Frame -> All]},{Column[{PieChart[chartLabels$,ChartLabels -> Placed[chartLabels$,
+"RadialCallout"],PlotLabel -> "R\[EAcute]partition des films par succ\[EGrave]s et \[EAcute]chec",
+PlotTheme -> "Scientific",ImageSize -> 300,ChartStyle -> "Pastel",BaseStyle -> {FontSize -> 14,FontWeight -> Bold}],SwatchLegend[
+"Pastel",{"Succ\[EGrave]s","Flop"},LegendLayout -> "Row"]},Alignment -> Center]}}]]]],
+RuleDelayed["Specifications",{{{selectedFilm$$,"Superman"},{"Superman","Batman","Thor","Iron Man","Blade","X-Men","Spider-Man","Daredevil","Hulk","Fantastic Four","Ghost Rider","Watchmen","Punisher","Green Lantern","Captain America","Guardians of the Galaxy","Ant-Man","Deadpool","Doctor Strange"}}}],
+RuleDelayed["Options",{FrameLabel -> {None,None}}],RuleDelayed["DefaultOptions",{}]],
+SingleEvaluation -> True],RuleDelayed[DynamicModuleValues,{}],RuleDelayed[Deinitialization,
+None],RuleDelayed[UntrackedVariables,{Typeset`size$$}],SynchronousInitialization -> True,
+RuleDelayed[UnsavedVariables,{Typeset`initDone$$}],RuleDelayed[UndoTrackedVariables,
+{Typeset`show$$,Typeset`bookmarkMode$$}],ExpressionUUID -> "f5ff3b00-f43b-4344-8758-c68418e6f348"],
+"Manipulate",Deployed -> True,StripOnInput -> False],Manipulate`InterpretManipulate[
+1]],StandardForm],"Output",CellLabel -> "Out[3]= ",ExpressionUUID -> "f165e0b5-fe55-4bc7-bf37-e4d0226b1120"]},
+Open],ExpressionUUID -> "c0e5993f-7b2e-4764-9a0d-ec59cebfdd6b"],Cell[
+TextData[{"Ce"," ","fut"," ","un"," ","des"," ","graphique"," ","les"," ","plus"," ","compliqu\[EAcute]"," ","de"," ","par"," ","sa"," ","compl\[EAcute]xit\[EAcute]",StyleBox[
+RowBox[{","," "}]],"j'ai"," ","voulu"," ","faire"," ","deux"," ","annalyse"," ","en"," ","un"," ","manipulate",StyleBox[
+RowBox[{","," "}]],"cela"," ","m'a"," ","pris"," ","du"," ","temps"," ","mais"," ","je"," ","suis"," ","ravi"," ","du"," ","r\[EAcute]sultat","."}],
+"Text",ExpressionUUID -> "705cdc16-f6b5-43df-ba79-51dac5cab782"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"successCount"," ","="," ",RowBox[{"Count","[",RowBox[
+{RowBox[{"data","[",RowBox[{"[",RowBox[{"All",","," ",RowBox[{"-","1"}]}],"]"}],"]"}],","," ","\"Success\""}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"failureCount"," ","="," ",RowBox[{"Count","[",RowBox[{RowBox[{"data","[",RowBox[
+{"[",RowBox[{"All",","," ",RowBox[{"-","1"}]}],"]"}],"]"}],","," ","\"Flop\""}],"]"}]}],";"}],RowBox[
+{"\n","\n"}],RowBox[{RowBox[{"BarChart","[",RowBox[{RowBox[{"{",RowBox[{"successCount",","," ","failureCount"}],"}"}],","," ","\n"," ",RowBox[
+{"ChartLabels"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"\"Success\"",","," ","\"Flop\""}],"}"}]}],","," ","\n"," ",RowBox[
+{"FrameLabel"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"\"Statut\"",","," ","\"Nombre de Films\""}],"}"}]}],","," ","\n"," ",RowBox[
+{"PlotTheme"," ","\[Rule]"," ","\"Business\""}],","," ","\n"," ",RowBox[{"PlotLabel"," ","\[Rule]"," ","\"Succ\[EGrave]s et flop des films\""}]}],"\n","]"}],"\n"}]}],
+"Input",CellLabel -> "In[74]:= ",ExpressionUUID -> "4f4e6029-8d1e-4c6b-a342-264d0572b3fe"],Cell[
+BoxData[
+GraphicsBox[{{Opacity[0],PointBox[{{-0.8428550619082302`,0.`},{3.8048069919883467`,0.`}}]},{{},{Directive[
+EdgeForm[Directive[Thickness[Small],Opacity[0.6859999999999999`]]],RGBColor[0.976`,
+0.6848`,0.26480000000000004`]],{{Directive[EdgeForm[Directive[Thickness[Small],Opacity[
+0.6859999999999999`]]],RGBColor[0.976`,0.6848`,0.26480000000000004`]],RectangleBox[
+{0.5487982520029133`,0.`},{1.4512017479970867`,66.`},"RoundingRadius" -> 0]},{Directive[
+EdgeForm[Directive[Thickness[Small],Opacity[0.6859999999999999`]]],RGBColor[0.976`,
+0.6848`,0.26480000000000004`]],RectangleBox[{1.5487982520029133`,0.`},{2.4512017479970867`,47.`},
+"RoundingRadius" -> 0]}}},{},{}},{},{},{},{},{}},{DisplayFunction -> Identity,AspectRatio -> NCache[
+Power[GoldenRatio,-1],0.6180339887498948`],Axes -> {False,False},AxesLabel -> {None,None},AxesOrigin -> {-0.8428550619082302`,0.`},CoordinatesToolOptions -> CompressedData[
+"1:eJxTTMoPSmNiYGAoZgESPpnFJQheUGlOajA/kOGSWVyQk1jpVpqXXJKZn5fGCFLBASTgIqgmwOU9U1LzSjJLKhHyAYlFUHkQLzgnvyQTxAMT5OgDKUBzsTCQ4ZxfkJmaEpaYU5o6WF0NAFk5TEk="],Frame -> {{True,False},{True,False}},FrameLabel -> {{FormBox[
+TagBox["\"Nombre de Films\"",HoldForm],TraditionalForm],None},{FormBox[TagBox["\"Statut\"",
+HoldForm],TraditionalForm],None}},FrameStyle -> {{StrokeForm[Opacity[0]],StrokeForm[
+Opacity[0]]},{Automatic,None}},FrameTicks -> CompressedData["1:eJzNkUFOwzAQRV1aARVIbFiwJTfgBEWtFAkJWDA9QF1ngFFdO9iOBEfiOpwE9izwOFWaVKnUJVmM8n/8ZubH10v79HwkhPCjWO7Jhx01YHUaS14ZFcia+vtVLLNX6QKZl0VOpgAlNRZzUiufmB5wyM5lGwRalxq3UBoL2gbatmgsnkvHjX++8QHfKjQKa6SzfBp/V6AJFD66go88WoM7aUcdNWwrJ9LzPamRE05m3Xpq32vjLJY5xjwyIJuDNkyMAjNQSoXuxl/wcScL4l8jNbfq7uJ+P3++HpblJLGH7gLj+J5BpRR6n/VN2d9O3P6faD27AN99lmtb7s/V3OsfkXal1w=="],GridLines -> {None,Automatic},GridLinesStyle -> Directive[
+GrayLevel[0.4`,0.5`],AbsoluteThickness[1],AbsoluteDashing[{1,2}]],PlotLabel -> FormBox[
+"\"Succ\[EGrave]s et flop des films\"",TraditionalForm],PlotRange -> {{All,All},{All,All}},PlotRangePadding -> {{Scaled[
+0.02`],Scaled[0.02`]},{None,Scaled[0.05`]}},Ticks -> {None,Automatic}}],StandardForm],
+"Output",CellLabel -> "Out[76]= ",ExpressionUUID -> "3f628894-1d6d-4031-8f77-bd2ddc008f25"]},
+Open],ExpressionUUID -> "2d4e62dc-0f85-44ee-a804-bc8b80e06b35"],Cell[
+BoxData[{RowBox[
+{RowBox[{"franchiseM"," ","="," ",RowBox[{"Length","[",RowBox[{"Select","[",RowBox[
+{"data",","," ",RowBox[{RowBox[{RowBox[{RowBox[{"#","[",RowBox[{"[","13","]"}],"]"}]," ","=="," ","\"Marvel\""}]," ","&&"," ",RowBox[
+{RowBox[{"#","[",RowBox[{"[","23","]"}],"]"}]," ","=="," ","\"Success\""}]}]," ","&"}]}],"]"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"franchiseD"," ","=",RowBox[{"Length","[",RowBox[{"Select","[",RowBox[{"data",","," ",RowBox[
+{RowBox[{RowBox[{RowBox[{"#","[",RowBox[{"[","13","]"}],"]"}]," ","=="," ","\"DC\""}]," ","&&"," ",RowBox[
+{RowBox[{"#","[",RowBox[{"[","23","]"}],"]"}]," ","=="," ","\"Success\""}]}]," ","&"}]}],"]"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"franchiseMFlop"," ","="," ",RowBox[{"Length","[",RowBox[{"Select","[",RowBox[
+{"data",",",RowBox[{RowBox[{RowBox[{RowBox[{"#","[",RowBox[{"[","13","]"}],"]"}],"  ","=="," ","\"Marvel\""}]," ","&&"," ",RowBox[
+{RowBox[{"#","[",RowBox[{"[","23","]"}],"]"}]," ","=="," ","\"Flop\""}]}],"&"}]}],"]"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{RowBox[{"franchiseDFlop"," ","="," ",RowBox[{"Length","[",RowBox[{"Select","[",RowBox[
+{"data",","," ",RowBox[{RowBox[{RowBox[{RowBox[{"#","[",RowBox[{"[","13","]"}],"]"}]," ","=="," ","\"DC\""}]," ","&&"," ",RowBox[
+{RowBox[{"#","[",RowBox[{"[","23","]"}],"]"}]," ","=="," ","\"Flop\""}]}],"&"}]}],"]"}],"]"}]}],";"}],"\n"}]}],
+"Input",CellLabel -> "In[10]:= ",ExpressionUUID -> "21c179df-cd93-4a7d-9155-434c7695eabf"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{RowBox[{"BarChart","[",RowBox[{RowBox[{"{",RowBox[{RowBox[
+{"{",RowBox[{"franchiseM",","," ","franchiseMFlop"}],"}"}],","," ",RowBox[{"{",RowBox[
+{"franchiseD",","," ","franchiseDFlop"}],"}"}]}],"}"}],","," ","\n","  ",RowBox[{"ChartLabels"," ","\[Rule]"," ",RowBox[
+{"{",RowBox[{RowBox[{"Placed","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{"{",RowBox[
+{"franchiseM",","," ","franchiseMFlop"}],"}"}],","," ",RowBox[{"{",RowBox[{"franchiseD",","," ","franchiseDFlop"}],"}"}]}],"}"}],","," ","Above"}],"]"}],","," ",RowBox[
+{"Placed","[",RowBox[{RowBox[{"{",RowBox[{"\"Marvel\"",","," ","\"DC\""}],"}"}],","," ","Axis"}],"]"}]}],"}"}]}],","," ","\n","  ",RowBox[
+{"ChartStyle"," ","\[Rule]"," ",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"Blue",","," ","Red"}],"}"}],","," ",RowBox[
+{"{",RowBox[{RowBox[{"Lighter","[","Blue","]"}],","," ",RowBox[{"Lighter","[","Red","]"}]}],"}"}]}],"}"}]}],","," ","\n","  ",RowBox[
+{"Frame"," ","\[Rule]"," ","True"}],","," ","\n","  ",RowBox[{"FrameLabel"," ","\[Rule]"," ",RowBox[
+{"{",RowBox[{"\"Franchise\"",","," ","\"Nombre de films\""}],"}"}]}],","," ","\n","  ",RowBox[
+{"PlotLabel"," ","\[Rule]"," ","\"Nombre de films par franchise (Success vs. Flops)\""}],",","\n","  ",RowBox[
+{"BarSpacing"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"0.5",","," ","1"}],"}"}]}],",","\n","  ",RowBox[
+{"ImageSize"," ","\[Rule]"," ","Large"}]}],"\n","]"}],"\n"}]],"Input",CellLabel -> "In[70]:= ",
+ExpressionUUID -> "68bfef81-ec98-435a-aedc-588da0f47f8a"],Cell[
+BoxData[GraphicsBox[
+{{Opacity[0],PointBox[{{0.7533333333333333`,0.`},{5.166666666666668`,0.`}}]},{{},{{{},{Directive[
+RGBColor[0,0,1]],{{Directive[EdgeForm[Directive[Thickness[Small],Opacity[0.6719999999999999`]]],
+RGBColor[NCache[Rational[1,3],0.3333333333333333`],NCache[Rational[1,3],0.3333333333333333`],
+1]],TagBox[TooltipBox[TagBox[RectangleBox[{1.`,0.`},{1.6666666666666667`,48.`},"RoundingRadius" -> 0],
+Function[StatusArea[Slot[1],48]],TagBoxNote -> "48"],StyleBox["48",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[48,{}],"Tooltip"]]]},{Directive[EdgeForm[Directive[
+Thickness[Small],Opacity[0.6719999999999999`]]],RGBColor[1,NCache[Rational[1,3],0.3333333333333333`],
+NCache[Rational[1,3],0.3333333333333333`]]],TagBox[TooltipBox[TagBox[RectangleBox[
+{2.`,0.`},{2.666666666666667`,24.`},"RoundingRadius" -> 0],Function[StatusArea[Slot[
+1],24]],TagBoxNote -> "24"],StyleBox["24",{},StripOnInput -> False]],Function[Annotation[
+Slot[1],Style[24,{}],"Tooltip"]]]}}},{},{}},{{},{Directive[RGBColor[1,0,0]],{{Directive[
+EdgeForm[Directive[Thickness[Small],Opacity[0.6719999999999999`]]],RGBColor[NCache[
+Rational[1,3],0.3333333333333333`],NCache[Rational[1,3],0.3333333333333333`],1]],TagBox[
+TooltipBox[TagBox[RectangleBox[{3.333333333333334`,0.`},{4.000000000000001`,18.`},
+"RoundingRadius" -> 0],Function[StatusArea[Slot[1],18]],TagBoxNote -> "18"],StyleBox[
+"18",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[18,{}],"Tooltip"]]]},{Directive[
+EdgeForm[Directive[Thickness[Small],Opacity[0.6719999999999999`]]],RGBColor[1,NCache[
+Rational[1,3],0.3333333333333333`],NCache[Rational[1,3],0.3333333333333333`]]],TagBox[
+TooltipBox[TagBox[RectangleBox[{4.333333333333334`,0.`},{5.000000000000001`,23.`},
+"RoundingRadius" -> 0],Function[StatusArea[Slot[1],23]],TagBoxNote -> "23"],StyleBox[
+"23",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[23,{}],"Tooltip"]]]}}},{},{}}},{},{}},{},{InsetBox[
+FormBox[StyleBox[RowBox[{"{",RowBox[{"48",",","24"}],"}"}],{},StripOnInput -> False],
+TraditionalForm],Offset[{0,4},{1.8333333333333335`,48.`}],ImageScaled[{0.5`,0}]],InsetBox[
+FormBox[StyleBox[RowBox[{"{",RowBox[{"18",",","23"}],"}"}],{},StripOnInput -> False],
+TraditionalForm],Offset[{0,4},{4.166666666666668`,23.`}],ImageScaled[{0.5`,0}]]},{},{},{}},
+PlotRangePadding -> {{Scaled[0.02`],Scaled[0.02`]},{None,Scaled[0.05`]}},Frame -> True,
+PlotRange -> {{All,All},{All,All}},ImageSize -> Large,Ticks -> {None,Automatic},AxesOrigin -> {0.7533333333333333`,0.`},
+CoordinatesToolOptions -> CompressedData["1:eJxTTMoPSmNiYGAoZgESPpnFJQheUGlOajA/kOGSWVyQk1jpVpqXXJKZn5fGCFLBASTgIqgmwOU9U1LzSjJLKhHyAYlFUHkQLzgnvyQTxAMT5OgDKUBzsTCQ4ZxfkJmaEpaYU5o6WF0NAFk5TEk="],
+GridLines -> {None,None},GridLinesStyle -> Directive[GrayLevel[0.5`,0.4`]],AspectRatio -> NCache[
+Power[GoldenRatio,-1],0.6180339887498948`],AxesLabel -> {None,None},PlotLabel -> FormBox[
+"\"Nombre de films par franchise (Success vs. Flops)\"",TraditionalForm],FrameLabel -> {{FormBox[
+TagBox["\"Nombre de films\"",HoldForm],TraditionalForm],None},{FormBox[TagBox["\"Franchise\"",
+HoldForm],TraditionalForm],None}},Axes -> {False,False},FrameTicks -> CompressedData[
+"1:eJxTTMoPSmNiYGAoZgESPpnFJai8Yk4gw7G0JD83sSQzGZWHpo8ThceMzCsKCwWBr/YQLexAwi2/KNcpvwIiwA0kQlJzC3ISS1JBgozImjOBNEMwSE9wQWJyapFhMT9IeVFiSmZJZn5eYg7IKFS3FP1Z+fGSb1KBPVgvsW4J5gCylXwTi8pSc5SwWYLNtNWrQIDJYTD4DKdbgkFKlFycifYVyJkMDBx09lUDVl+Fg+OLd1CEME63kJV21oDjS2hQ+AynW4hIO6xDJOcPprw6msNITIf0cAsA/u/CgA=="],
+DisplayFunction -> Identity],StandardForm],"Output",CellLabel -> "Out[70]= ",ExpressionUUID -> "5eb6ea62-1c13-4b90-8c37-0a465840071e"]},
+Open],ExpressionUUID -> "21d4e98b-2fc9-49cd-8135-6157e3bd6a8c"]},Open],ExpressionUUID -> "08a809e3-1c3a-4f37-ace5-c68f0fcf0a2d"],Cell[
+CellGroupData[
+{Cell[
+"\<Profit\>","Title",ExpressionUUID -> "1d854196-fe7e-4265-9deb-3644cd7a411f"],Cell[
+BoxData[
+{RowBox[{RowBox[{"worldwideGross"," ","="," ",RowBox[{"data","[",RowBox[{"[",RowBox[
+{"All",","," ","5"}],"]"}],"]"}]}],";"}],"\n",RowBox[{RowBox[{"budget"," ","="," ",RowBox[
+{"data","[",RowBox[{"[",RowBox[{"All",","," ","6"}],"]"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"year"," ","="," ",RowBox[{"data","[",RowBox[{"[",RowBox[{"All",","," ","19"}],"]"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"grossProfit"," ","="," ",RowBox[{"Transpose","[",RowBox[{"{",RowBox[{"year",","," ",RowBox[
+{"worldwideGross"," ","-"," ","budget"}]}],"}"}],"]"}]}],";"}],"\n",RowBox[{RowBox[
+{"sortedYearlyProfit"," ","="," ",RowBox[{"SortBy","[",RowBox[{"grossProfit",","," ","First"}],"]"}]}],";"}]}],
+"Input",CellLabel -> "In[15]:= ",ExpressionUUID -> "c65e947d-9f9c-4afc-afc0-92d433d45e95"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"ListLinePlot","[",RowBox[{"sortedYearlyProfit",","," ",RowBox[
+{"PlotRange"," ","\[Rule]"," ","All"}],","," ",RowBox[{"Frame"," ","\[Rule]"," ","True"}],","," ","\n"," ",RowBox[
+{"FrameLabel"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"\"Ann\[EAcute]e\"",","," ","\"Profit (Box Office - Budget)\""}],"}"}]}],","," ","\n"," ",RowBox[
+{"PlotLabel"," ","\[Rule]"," ","\"Les profits par ann\[EAcute]es des films Marvel et DC\""}]}],"]"}]],
+"Input",CellLabel -> "In[69]:= ",ExpressionUUID -> "d69545da-4e57-4bd5-96fe-911bfd176ae7"],Cell[
+BoxData[
+GraphicsBox[{{},{{{},{},TagBox[{Hue[0.67`,0.6`,0.6`],Directive[PointSize[NCache[Rational[
+1,72],0.013888888888888888`]],RGBColor[0.368417`,0.506779`,0.709798`],AbsoluteThickness[
+2]],LineBox[CompressedData["1:eJxV1HtIk1EcxvFp0QXNCkwqXFpIFlRUmllQKRkISVqZhFpeMFpWXmiRltZRp6gkLl265VJLM3GarvKS5bbXVIbXRqmUZJIGBhJCowQT0/N7/3gcbOPD9/C+Z+ecvVuj489cspVIJIkL78Vv/pos9Vn4jJYdr/PltnIHl4ZVkP9xzyTrMsiSskWXqww3BM5V3JLaqN3U7bnZt+ArZEfqsm4/AW1dIceumUtsIrty+/T4V5HdaHxkgAN5F/eU3KOW7En3e+J4VQArkyUl1L25O6byVGQf7nXG6BqyP7dp5wY1usqa2EEO4N6Y6aJGv/awaNBtzQY9OYg76KQ5QQArx/Ry7GzZdD6YPc3OE8jBNJ8BfSx67IFnGXq5aqQGnfJ7SEc+T/tzYFSLbqr7Iu5vOHfMwUAtOiTibiWYbe+dbSdH8t7g1HBLAH9Yd6EEe3FgQSuYffqVZibH8D6pluWiy0OKxfnLaD3OeaUJ4MJGvzfUr9H4HW1p6Il9f6rQ4XEpOvSj8GFxPxK4ZQ7LC9DuD28Zwez22nEz9rWq0I9kOfdQS4Ee/SIquxVd+TjgHZgdPuLXT07i3UMeYgCzYyWHTNjT50+gme/+WfE8pPC+ynEwC/31umczOsjOy0Jm3JuaBhrRtc+UBvSdXmcBzDTpJe1oaai6E8ebrTPdZAX30dCXOvTKiJxGdNygixHMchzM77FLS6Ud6GE31yXePr9MvH82nf8iLwU6oTJXjw4LvvkWzDQ/te3ogaTsLvTl9co+sKmhdJsFbVS2fSbf59efbrXJQXcVTtWjR73/9qKNoXv70Jl7FP1gdi/V8ztZSc+7srkUARzpapOIDk+1iP9XFa1HskO8AHZemDf2rJ7OCnQLq9ehZdXPm8Gm02erxd+r5l1x0a4IbZWu1KK3FK1+jra4yQ1g5j6+RsBu+8O9HX1qW6N4HrT0fJ/IjxXApriRyCV9X3MUWiEdVqI394bo0PYZ8gYwG/PXCEvcahRdTuvt9Cre9z+d47HI"]]},
+Function[Annotation[Slot[1],"Charting`Private`Tag#1"]]]}},{{},{}}},{DisplayFunction -> Identity,DisplayFunction -> Identity,AspectRatio -> NCache[
+Power[GoldenRatio,-1],0.6180339887498948`],Axes -> {True,True},AxesLabel -> {None,None},AxesOrigin -> {1977.041666666671`,0},RuleDelayed[
+DisplayFunction,Identity],Frame -> {{True,True},{True,True}},FrameLabel -> {{FormBox[
+TagBox["\"Profit (Box Office - Budget)\"",HoldForm],TraditionalForm],None},{FormBox[
+TagBox["\"Ann\[EAcute]e\"",HoldForm],TraditionalForm],None}},FrameTicks -> {{Automatic,Automatic},{Automatic,Automatic}},GridLines -> {None,None},GridLinesStyle -> Directive[
+GrayLevel[0.5`,0.4`]],Method -> CompressedData["1:eJzNlmtMFFcUgAe1PoqKghqV1JTQRm1S1JBo+sdbBF2xPLYMmPhIdNi9A1eGueu5M4XFfz6S1tTEVGJbND5IrClafigaNfLH+Kr+sCbiA5SHD5CoUWLT/qm2587KsiwLap0f3mTvnrl3znfPPedkzkkp5gX6WEVRxAiccpiw9GG9TwW2QdV4FDIqmfBqfj8zS/Q4uTsSJ9WnGdQPGybVezqqqkmU2iQUsqiu2Ya1iNumX4OgagUNKsZInm3xcs1iviil6X1KHtACpcwnsk2LguazGDf14UOYOQqF5RQEvgfpzngebVIiCoXIKsvltqBeLphDHRZJdYRCsKn4AIUlmiFojIMW6zr1WWJIg+Q9l7KSUgN/Vshrg7wpTwL0BmdyPWpzfCTGy5n5DixpUhbwgMFMKvrfO4ardKBU51CeaYPgkMv9NOycGNyAofloOTWtIbnS9EpVui3DMGLsBVX5mMfN6CMm9GVGLhWlTiqFHDFRwooFN2yLOv5RWRVlIwfePgLhNbgVQiQMNNbxEgMMMPuGhkI8WjI8izK5wQECO3948En1DQLzdnb/+O2CdgIXNv/0Vd3xTjLQoEJM4TJ0togIx+v4OWdXdbWlPSbwcsOz5gPb7hE4WlM/81TaGZf4SufKBuVJBwH7t8b8opROAtO2N7a+6LnoEv/asb8WFm15QuD2nL2Hp9bfJDDLE1e79vwll/gHNm6tW9ONbu/Z/fnHDTNaCbCtysGK9W75v+DYnRFtDQ8J7M7/6FD1nhYCz6Z998fo+adc4u9IXnx9+jLMn/rinl1nLmF8991JOaeM6XaHzyQEFGc8JEz+uWP36RWb/i46eZ9AWc9s5Xw6xjV1yrzHc3+555JfaPKJ4fayu5iXMyb/W3EWBeXVcIe/tKMKSxXmZUhoIq/qxGWX7P/si0+zEg/eIvBl059fexrae/mPXOLz+P3j1qU8JVCa+U/XxvuYN81NV8Y2XzjiEv97ZX3GyR1dBI4/f3Gtsvs6gZz5easvT213iV/rTU9tfnqVgOP+DvzulNz+vXFWZcsb8sMf8nHyIOwfmPmWPYlscwo0s4QOplfzsxy/RusloZAfsFg5VhZZOnI1KMNWY7ByKF/PNn2G7afhyo2nqR/iOhZTwCKp0ujK2K/Ov75TekuTpsijOQe8tWZRUci5IbW5OXQbkOCEVGBtDy6xzVATFtcb2PBKf0J4P9uPF2VWsG/fq0FE96Ki2c7Hypn+j16M3EhyLhpg1L9cM2z6vlr9H/BsFJY="],PlotLabel -> FormBox[
+"\"Les profits par ann\[EAcute]es des films Marvel et DC\"",TraditionalForm],PlotRange -> {{1977.041666666671`,2024.`},{-3.6096688`*^7,2.4434391`*^9}},PlotRangeClipping -> True,PlotRangePadding -> {{Scaled[
+0.02`],Scaled[0.02`]},{Scaled[0.05`],Scaled[0.05`]}},Ticks -> {Automatic,Automatic}}],
+StandardForm],"Output",CellLabel -> "Out[69]= ",ExpressionUUID -> "29caa620-6ab3-4f4c-acfe-b65335eb5b37"]},
+Open],ExpressionUUID -> "0a1c6933-8f87-4ce0-ace8-913946914574"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"Manipulate","[","\n"," ",RowBox[{RowBox[{"Module","[",RowBox[
+{RowBox[{"{",RowBox[{"selectedData",","," ","films"}],"}"}],",","\n","  ",RowBox[
+{RowBox[{"selectedData"," ","="," ",RowBox[{"Select","[",RowBox[{"data",","," ",RowBox[
+{RowBox[{RowBox[{"#","[",RowBox[{"[","19","]"}],"]"}]," ","=="," ","Ann\[EAcute]e"}]," ","&"}]}],"]"}]}],";","\n","  ",RowBox[
+{"films"," ","="," ",RowBox[{"selectedData","[",RowBox[{"[",RowBox[{"All",","," ",RowBox[
+{"{",RowBox[{"1",","," ","5",","," ","6"}],"}"}]}],"]"}],"]"}]}],";","\n","  ",RowBox[
+{"profits"," ","="," ",RowBox[{"Transpose","[",RowBox[{"{",RowBox[{RowBox[{"films","[",RowBox[
+{"[",RowBox[{"All",","," ","1"}],"]"}],"]"}],","," ",RowBox[{RowBox[{"films","[",RowBox[
+{"[",RowBox[{"All",","," ","2"}],"]"}],"]"}]," ","-"," ",RowBox[{"films","[",RowBox[
+{"[",RowBox[{"All",","," ","3"}],"]"}],"]"}]}]}],"}"}],"]"}]}],";","\n","  ",RowBox[
+{"Grid","[",RowBox[{RowBox[{"Prepend","[",RowBox[{"profits",","," ",RowBox[{"{",RowBox[
+{"\"Film\"",","," ","\"Profit\""}],"}"}]}],"]"}],","," ",RowBox[{"Frame"," ","\[Rule]"," ","All"}],","," ",RowBox[
+{"Alignment"," ","\[Rule]"," ","Left"}]}],"]"}]}]}],"\n"," ","]"}],",","\n"," ",RowBox[
+{"{",RowBox[{RowBox[{"{",RowBox[{"Ann\[EAcute]e",","," ","2020"}],"}"}],","," ",RowBox[
+{"Union","[",RowBox[{"data","[",RowBox[{"[",RowBox[{"All",","," ","19"}],"]"}],"]"}],"]"}]}],"}"}],",","\n"," ",RowBox[
+{"Style","[",RowBox[{"\"Film et profit par ann\[EAcute]e\"",","," ","Bold",","," ","19",","," ",RowBox[
+{"FontFamily"," ","\[Rule]"," ","\"Arial\""}],","," ","Black"}],"]"}]}],"\n","]"}]],
+"Input",CellLabel -> "In[66]:= ",ExpressionUUID -> "a0dcc14c-e9ce-429e-b9a7-9117f2ee629f"],Cell[
+BoxData[
+TagBox[StyleBox[DynamicModuleBox[{Set[Ann\[EAcute]e$$,2016],Set[Typeset`show$$,True],Set[
+Typeset`bookmarkList$$,{}],Set[Typeset`bookmarkMode$$,"Menu"],Typeset`animator$$,Set[
+Typeset`animvar$$,1],Set[Typeset`name$$,"\"untitled\""],Set[Typeset`specs$$,{{{Hold[
+Ann\[EAcute]e$$],2020},{1978,1981,1983,1984,1986,1987,1989,1992,1993,1995,1997,1998,2000,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,""},ControlType -> PopupMenu},{Hold[
+Style["Film et profit par ann\[EAcute]e",Bold,19,FontFamily -> "Arial",GrayLevel[
+0]]],Manipulate`Dump`ThisIsNotAControl,ControlType -> None}}],Set[Typeset`size$$,
+Automatic],Set[Typeset`update$$,0],Set[Typeset`initDone$$,False],Set[Typeset`skipInitDone$$,
+True]},DynamicBox[Manipulate`ManipulateBoxes[1,StandardForm,RuleDelayed["Variables",
+{Set[Ann\[EAcute]e$$,2020]}],RuleDelayed["ControllerVariables",{}],RuleDelayed["OtherVariables",
+{Typeset`show$$,Typeset`bookmarkList$$,Typeset`bookmarkMode$$,Typeset`animator$$,Typeset`animvar$$,Typeset`name$$,Typeset`specs$$,Typeset`size$$,Typeset`update$$,Typeset`initDone$$,Typeset`skipInitDone$$}],
+RuleDelayed["Body",Module[{selectedData$,films$},CompoundExpression[Set[selectedData$,
+Select[data,Function[Equal[Part[Slot[1],19],Ann\[EAcute]e$$]]]],Set[films$,Part[selectedData$,
+All,{1,5,6}]],Set[profits,Transpose[{Part[films$,All,1],Plus[Part[films$,All,2],Times[
+-1,Part[films$,All,3]]]}]],Grid[Prepend[profits,{"Film","Profit"}],Frame -> All,Alignment -> Left]]]],
+RuleDelayed["Specifications",{{{Ann\[EAcute]e$$,2020},{1978,1981,1983,1984,1986,1987,1989,1992,1993,1995,1997,1998,2000,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,""}},Style[
+"Film et profit par ann\[EAcute]e",Bold,19,FontFamily -> "Arial",GrayLevel[0]]}],
+RuleDelayed["Options",{}],RuleDelayed["DefaultOptions",{}]],SingleEvaluation -> True],
+RuleDelayed[DynamicModuleValues,{}],RuleDelayed[Deinitialization,None],RuleDelayed[
+UntrackedVariables,{Typeset`size$$}],SynchronousInitialization -> True,RuleDelayed[
+UnsavedVariables,{Typeset`initDone$$}],RuleDelayed[UndoTrackedVariables,{Typeset`show$$,Typeset`bookmarkMode$$}],
+ExpressionUUID -> "7078f8e1-1660-4d0b-a5fe-595d1947f5a2"],"Manipulate",Deployed -> True,
+StripOnInput -> False],Manipulate`InterpretManipulate[1]],StandardForm],"Output",
+CellLabel -> "Out[66]= ",ExpressionUUID -> "36606742-4893-404c-a050-943231b79b3f"]},
+Open],ExpressionUUID -> "d33e3d54-0ee6-4a59-a583-60b4cb9b2f05"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"distributorCounts"," ","="," ",RowBox[{"Counts","[",RowBox[
+{"data","[",RowBox[{"[",RowBox[{"All",","," ","9"}],"]"}],"]"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"PieChart","[",RowBox[{"distributorCounts",","," ","\n"," ",RowBox[{"ChartLabels"," ","\[Rule]"," ",RowBox[
+{"Placed","[",RowBox[{RowBox[{"Keys","[","distributorCounts","]"}],","," ","\"RadialCallout\""}],"]"}]}],","," ","\n"," ",RowBox[
+{"PlotLabel"," ","\[Rule]"," ","\"R\[EAcute]partition des films par distributeur\""}],","," ","\n"," ",RowBox[
+{"PlotTheme"," ","\[Rule]"," ",RowBox[{RowBox[{"\"Web\""," ","ImageSize"}],"\[Rule]"," ","Large"}]}]}],"]"}],"\n"}]}],
+"Input",CellLabel -> "In[21]:= ",ExpressionUUID -> "114cec7a-66c5-478a-b9c7-46e882c7382c"],Cell[
+BoxData[
+GraphicsBox[{{},{},DynamicModuleBox[{Set[DynamicChart`click$83468$83936,False],Set[
+DynamicChart`click$83476$83936,False],Set[DynamicChart`click$83484$83936,False],Set[
+DynamicChart`click$83492$83936,False],Set[DynamicChart`click$83500$83936,False],Set[
+DynamicChart`click$83508$83936,False],Set[DynamicChart`click$83516$83936,False],Set[
+DynamicChart`click$83524$83936,False],Set[DynamicChart`click$83532$83936,False],Set[
+DynamicChart`click$83540$83936,False],Set[DynamicChart`click$83548$83936,False],Set[
+DynamicChart`click$83556$83936,False],Set[DynamicChart`click$83564$83936,False],Set[
+DynamicChart`click$83572$83936,False]},{{Directive[RGBColor[0.5`,0.5`,1.`],EdgeForm[
+Directive[GrayLevel[0],Opacity[0.5`]]]],{{{{{{},{{Directive[EdgeForm[Directive[GrayLevel[
+0],Opacity[0.5`]]],RGBColor[0.982864`,0.7431472`,0.3262672`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{0.9920818906073032`,3.141592653589793`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],39]],TagBoxNote -> "39"],StyleBox["39",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[39,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83468$83936,FEPrivate`Not[DynamicChart`click$83468$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83468$83936,{{{1.`,0.`},{0.`,1.`}},{-0.09518947860741472`,0.17589475024129783`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83468$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.9881366153846154`,0.6818711384615385`,0.2874157538461538`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{0.9369662300180086`,0.9920818906073032`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],StyleBox["1",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83476$83936,FEPrivate`Not[DynamicChart`click$83476$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83476$83936,{{{1.`,0.`},{0.`,1.`}},{0.11396161150205322`,0.16435556304504906`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83476$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.9934092307692307`,0.6205950769230769`,0.2485643076923077`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{0.7716192482501247`,0.9369662300180086`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],3]],TagBoxNote -> "3"],StyleBox["3",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[3,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83484$83936,FEPrivate`Not[DynamicChart`click$83484$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83484$83936,{{{1.`,0.`},{0.`,1.`}},{0.13135040480954688`,0.15082132195537928`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83484$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.9986818461538461`,0.5593190153846154`,0.20971286153846153`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{0.7165035876608301`,0.7716192482501247`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],StyleBox["1",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83492$83936,FEPrivate`Not[DynamicChart`click$83492$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83492$83936,{{{1.`,0.`},{0.`,1.`}},{0.1471447821346263`,0.13545631432514824`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83492$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.9501538461538461`,0.5281230769230769`,0.2`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{0.6613879270715355`,0.7165035876608301`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],StyleBox["1",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83500$83936,FEPrivate`Not[DynamicChart`click$83500$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83500$83936,{{{1.`,0.`},{0.`,1.`}},{0.1543833301832642`,0.1271447496419936`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83500$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.8836923076923077`,0.5069538461538461`,0.2`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{0.4960409453036516`,0.6613879270715355`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],3]],TagBoxNote -> "3"],StyleBox["3",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[3,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83508$83936,FEPrivate`Not[DynamicChart`click$83508$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83508$83936,{{{1.`,0.`},{0.`,1.`}},{0.16743329565250573`,0.1093896316244854`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83508$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.8172307692307692`,0.48578461538461537`,0.2`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{-0.440925284714357`,0.4960409453036516`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],17]],TagBoxNote -> "17"],StyleBox["17",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[17,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83516$83936,FEPrivate`Not[DynamicChart`click$83516$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83516$83936,{{{1.`,0.`},{0.`,1.`}},{0.1999240614049903`,0.0055108684736324`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83516$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.7673016615384616`,0.47667692307692305`,0.2803814153846156`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{-1.1574288723751867`,-0.440925284714357`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],13]],TagBoxNote -> "13"],StyleBox["13",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[13,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83524$83936,FEPrivate`Not[DynamicChart`click$83524$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83524$83936,{{{1.`,0.`},{0.`,1.`}},{0.1394593602187991`,-0.14335650263369024`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83524$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.7339049846153846`,0.4796307692307692`,0.4411442461538463`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{-1.267660193553776`,-1.1574288723751867`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],2]],TagBoxNote -> "2"],StyleBox["2",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[2,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83532$83936,FEPrivate`Not[DynamicChart`click$83532$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83532$83936,{{{1.`,0.`},{0.`,1.`}},{0.07012751103855094`,-0.18730224823941094`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83532$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.7005083076923077`,0.4825846153846154`,0.601907076923077`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{-1.4881228359109544`,-1.267660193553776`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],4]],TagBoxNote -> "4"],StyleBox["4",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[4,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83540$83936,FEPrivate`Not[DynamicChart`click$83540$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83540$83936,{{{1.`,0.`},{0.`,1.`}},{0.038342126384747745`,-0.19629029865048359`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83540$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.6619022769230769`,0.49021538461538466`,0.7308216`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{-2.8660143506433196`,-1.4881228359109544`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],25]],TagBoxNote -> "25"],StyleBox["25",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[25,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83548$83936,FEPrivate`Not[DynamicChart`click$83548$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83548$83936,{{{1.`,0.`},{0.`,1.`}},{-0.11396161150205318`,-0.16435556304504909`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83548$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.6076681846153845`,0.5118769230769231`,0.7641912000000001`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{-2.9211300112326137`,-2.8660143506433196`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],StyleBox["1",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83556$83936,FEPrivate`Not[DynamicChart`click$83556$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83556$83936,{{{1.`,0.`},{0.`,1.`}},{-0.19388005318786605`,-0.049097097428159986`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83556$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.5534340923076922`,0.5335384615384615`,0.7975608`]],TagBox[GeometricTransformationBox[
+TagBox[TagBox[TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],
+EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[
+{0,0},1.`,{-3.086476993000498`,-2.9211300112326137`}]}],"DelayedMouseEffectStyle"],{}},
+Function[StatusArea[Slot[1],3]],TagBoxNote -> "3"],StyleBox["3",{},StripOnInput -> False]],
+Function[Annotation[Slot[1],Style[3,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",FEPrivate`Set[DynamicChart`click$83564$83936,FEPrivate`Not[DynamicChart`click$83564$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83564$83936,{{{1.`,0.`},{0.`,1.`}},{-0.19810441692750064`,-0.027470711563681794`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83564$83936}]]],
+"DelayedClickEffect"]},{Directive[EdgeForm[Directive[GrayLevel[0],Opacity[0.5`]]],
+RGBColor[0.4992`,0.5552`,0.8309304`]],TagBox[GeometricTransformationBox[TagBox[TagBox[
+TooltipBox[TagBox[{TagBox[DynamicBox[{FEPrivate`If[CurrentValue["MouseOver"],EdgeForm[
+{GrayLevel[0.5`],AbsoluteThickness[2.5`],Opacity[0.66`]}],{},{}],DiskBox[{0,0},1.`,
+{-3.141592653589793`,-3.086476993000498`}]}],"DelayedMouseEffectStyle"],TagBox[DynamicBox[
+{FEPrivate`If[CurrentValue["MouseOver"],EdgeForm[{GrayLevel[0.5`],AbsoluteThickness[
+2.5`],Opacity[0.66`]}],{},{}],DiskBox[{0,0},1.`,{-3.141592653589793`,-3.086476993000498`}]}],
+"DelayedMouseEffectStyle"]},Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],StyleBox[
+"1",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83572$83936,
+FEPrivate`Not[DynamicChart`click$83572$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83572$83936,{{{1.`,0.`},{0.`,1.`}},{-0.1999240614049903`,-0.005510868473632469`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83572$83936}]]],
+"DelayedClickEffect"]}}}}},{}},{{}}}},{{{{TagBox[GeometricTransformationBox[TagBox[
+TagBox[TooltipBox[TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[
+0.5`]],LineBox[{{-0.47594739303707356`,0.8794737512064891`},{-0.523542132340781`,0.9674211263271381`}}],LineBox[
+{{-0.523542132340781`,0.9674211263271381`},{-0.6235421323407809`,0.9674211263271381`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{-0.47594739303707356`,0.8794737512064891`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"Warner Bros.\"",{},StripOnInput -> False],TraditionalForm],{-0.6425800280622639`,0.9674211263271381`},
+NCache[ImageScaled[{1,Rational[1,2]}],ImageScaled[{1,0.5`}]]]}}}},Function[StatusArea[
+Slot[1],39]],TagBoxNote -> "39"],StyleBox["39",{},StripOnInput -> False]],Function[
+Annotation[Slot[1],Style[39,{}],"Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",
+FEPrivate`Set[DynamicChart`click$83468$83936,FEPrivate`Not[DynamicChart`click$83468$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83468$83936,{{{1.`,0.`},{0.`,1.`}},{-0.09518947860741472`,0.17589475024129783`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83468$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{0.5698080575102661`,0.8217778152252452`},{0.6267888632612928`,0.9039555967477698`}}],LineBox[
+{{0.6267888632612928`,0.9039555967477698`},{0.7267888632612928`,0.9039555967477698`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{0.5698080575102661`,0.8217778152252452`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"Tri-Star Pictures\"",{},StripOnInput -> False],TraditionalForm],
+{0.7495811855617034`,0.9039555967477698`},NCache[ImageScaled[{0,Rational[1,2]}],ImageScaled[
+{0,0.5`}]]]}}}},Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],StyleBox["1",{},
+StripOnInput -> False]],Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],EventHandlerTag[
+{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83476$83936,FEPrivate`Not[
+DynamicChart`click$83476$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83476$83936,{{{1.`,0.`},{0.`,1.`}},{0.11396161150205322`,0.16435556304504906`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83476$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{0.6567520240477344`,0.7541066097768964`},{0.7224272264525079`,0.829517270754586`}}],LineBox[
+{{0.7224272264525079`,0.829517270754586`},{0.8224272264525079`,0.829517270754586`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{0.6567520240477344`,0.7541066097768964`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"Universal Pictures\"",{},StripOnInput -> False],TraditionalForm],
+{0.8486973074144172`,0.829517270754586`},NCache[ImageScaled[{0,Rational[1,2]}],ImageScaled[
+{0,0.5`}]]]}}}},Function[StatusArea[Slot[1],3]],TagBoxNote -> "3"],StyleBox["3",{},
+StripOnInput -> False]],Function[Annotation[Slot[1],Style[3,{}],"Tooltip"]]],EventHandlerTag[
+{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83484$83936,FEPrivate`Not[
+DynamicChart`click$83484$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83484$83936,{{{1.`,0.`},{0.`,1.`}},{0.13135040480954688`,0.15082132195537928`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83484$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{0.7357239106731316`,0.6772815716257411`},{0.8092963017404448`,0.7450097287883153`}}],LineBox[
+{{0.8092963017404448`,0.7450097287883153`},{0.9092963017404447`,0.7450097287883153`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{0.7357239106731316`,0.6772815716257411`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"Millimeter Films\"",{},StripOnInput -> False],TraditionalForm],
+{0.9387252581673701`,0.7450097287883153`},NCache[ImageScaled[{0,Rational[1,2]}],ImageScaled[
+{0,0.5`}]]]}}}},Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],StyleBox["1",{},
+StripOnInput -> False]],Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],EventHandlerTag[
+{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83492$83936,FEPrivate`Not[
+DynamicChart`click$83492$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83492$83936,{{{1.`,0.`},{0.`,1.`}},{0.1471447821346263`,0.13545631432514824`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83492$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{0.7719166509163209`,0.635723748209968`},{0.849108316007953`,0.6992961230309649`}}],LineBox[
+{{0.849108316007953`,0.6992961230309649`},{0.949108316007953`,0.6992961230309649`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{0.7719166509163209`,0.635723748209968`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"New World International\"",{},StripOnInput -> False],TraditionalForm],
+{0.9799849820446059`,0.6992961230309649`},NCache[ImageScaled[{0,Rational[1,2]}],ImageScaled[
+{0,0.5`}]]]}}}},Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],StyleBox["1",{},
+StripOnInput -> False]],Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],EventHandlerTag[
+{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83500$83936,FEPrivate`Not[
+DynamicChart`click$83500$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83500$83936,{{{1.`,0.`},{0.`,1.`}},{0.1543833301832642`,0.1271447496419936`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83500$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{0.8371664782625285`,0.5469481581224269`},{0.9208831260887814`,0.6016429739346697`}}],LineBox[
+{{0.9208831260887814`,0.6016429739346697`},{1.0208831260887814`,0.6016429739346697`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{0.8371664782625285`,0.5469481581224269`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"New Line Cinema\"",{},StripOnInput -> False],TraditionalForm],
+{1.0543697852192826`,0.6016429739346697`},NCache[ImageScaled[{0,Rational[1,2]}],ImageScaled[
+{0,0.5`}]]]}}}},Function[StatusArea[Slot[1],3]],TagBoxNote -> "3"],StyleBox["3",{},
+StripOnInput -> False]],Function[Annotation[Slot[1],Style[3,{}],"Tooltip"]]],EventHandlerTag[
+{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83508$83936,FEPrivate`Not[
+DynamicChart`click$83508$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83508$83936,{{{1.`,0.`},{0.`,1.`}},{0.16743329565250573`,0.1093896316244854`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83508$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{0.9996203070249514`,0.027554342368162`},{1.0995823377274467`,0.030309776604978203`}}],LineBox[
+{{1.0995823377274467`,0.030309776604978203`},{1.1995823377274468`,0.030309776604978203`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{0.9996203070249514`,0.027554342368162`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"Twentieth Century Fox\"",{},StripOnInput -> False],TraditionalForm],
+{1.2395671500084449`,0.030309776604978203`},NCache[ImageScaled[{0,Rational[1,2]}],
+ImageScaled[{0,0.5`}]]]}}}},Function[StatusArea[Slot[1],17]],TagBoxNote -> "17"],
+StyleBox["17",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[17,{}],
+"Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83516$83936,
+FEPrivate`Not[DynamicChart`click$83516$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83516$83936,{{{1.`,0.`},{0.`,1.`}},{0.1999240614049903`,0.0055108684736324`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83516$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{0.6972968010939955`,-0.7167825131684512`},{0.7670264812033951`,-0.7884607644852963`}}],LineBox[
+{{0.7670264812033951`,-0.7884607644852963`},{0.8670264812033951`,-0.7884607644852963`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{0.6972968010939955`,-0.7167825131684512`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"Sony Pictures Entertainment\[NonBreakingSpace]\"",{},StripOnInput -> False],
+TraditionalForm],{0.894918353247155`,-0.7884607644852963`},NCache[ImageScaled[{0,Rational[
+1,2]}],ImageScaled[{0,0.5`}]]]}}}},Function[StatusArea[Slot[1],13]],TagBoxNote -> "13"],
+StyleBox["13",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[13,{}],
+"Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83524$83936,
+FEPrivate`Not[DynamicChart`click$83524$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83524$83936,{{{1.`,0.`},{0.`,1.`}},{0.1394593602187991`,-0.14335650263369024`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83524$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{0.3506375551927547`,-0.9365112411970546`},{0.3857013107120302`,-1.0301623653167602`}}],LineBox[
+{{0.3857013107120302`,-1.0301623653167602`},{0.48570131071203015`,-1.0301623653167602`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{0.3506375551927547`,-0.9365112411970546`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"Lions Gate Films\"",{},StripOnInput -> False],TraditionalForm],
+{0.4997268129197404`,-1.0301623653167602`},NCache[ImageScaled[{0,Rational[1,2]}],
+ImageScaled[{0,0.5`}]]]}}}},Function[StatusArea[Slot[1],2]],TagBoxNote -> "2"],StyleBox[
+"2",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[2,{}],"Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83532$83936,
+FEPrivate`Not[DynamicChart`click$83532$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83532$83936,{{{1.`,0.`},{0.`,1.`}},{0.07012751103855094`,-0.18730224823941094`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83532$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{0.19171063192373872`,-0.9814514932524179`},{0.2108816951161126`,-1.0795966425776597`}}],LineBox[
+{{0.2108816951161126`,-1.0795966425776597`},{0.31088169511611263`,-1.0795966425776597`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{0.19171063192373872`,-0.9814514932524179`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"Paramount Pictures\"",{},StripOnInput -> False],TraditionalForm],
+{0.3185501203930622`,-1.0795966425776597`},NCache[ImageScaled[{0,Rational[1,2]}],
+ImageScaled[{0,0.5`}]]]}}}},Function[StatusArea[Slot[1],4]],TagBoxNote -> "4"],StyleBox[
+"4",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[4,{}],"Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83540$83936,
+FEPrivate`Not[DynamicChart`click$83540$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83540$83936,{{{1.`,0.`},{0.`,1.`}},{0.038342126384747745`,-0.19629029865048359`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83540$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{-0.5698080575102659`,-0.8217778152252454`},{-0.6267888632612925`,-0.90395559674777`}}],LineBox[
+{{-0.6267888632612925`,-0.90395559674777`},{-0.7267888632612924`,-0.90395559674777`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{-0.5698080575102659`,-0.8217778152252454`},0.016666666666666666`]},InsetBox[
+FormBox[StyleBox["\"Walt Disney Studios Motion Pictures\"",{},StripOnInput -> False],
+TraditionalForm],{-0.7495811855617032`,-0.90395559674777`},NCache[ImageScaled[{1,Rational[
+1,2]}],ImageScaled[{1,0.5`}]]]}}}},Function[StatusArea[Slot[1],25]],TagBoxNote -> "25"],
+StyleBox["25",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[25,{}],
+"Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83548$83936,
+FEPrivate`Not[DynamicChart`click$83548$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83548$83936,{{{1.`,0.`},{0.`,1.`}},{-0.11396161150205318`,-0.16435556304504909`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83548$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{-0.9694002659393303`,-0.24548548714079993`},{-1.0663402925332635`,-0.27003403585487995`}}],LineBox[
+{{-1.0663402925332635`,-0.27003403585487995`},{-1.1663402925332635`,-0.27003403585487995`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{-0.9694002659393303`,-0.24548548714079993`},
+0.016666666666666666`]},InsetBox[FormBox[StyleBox["\"20th Century Studios\"",{},StripOnInput -> False],
+TraditionalForm],{-1.2051163031708367`,-0.27003403585487995`},NCache[ImageScaled[
+{1,Rational[1,2]}],ImageScaled[{1,0.5`}]]]}}}},Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],
+StyleBox["1",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83556$83936,
+FEPrivate`Not[DynamicChart`click$83556$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83556$83936,{{{1.`,0.`},{0.`,1.`}},{-0.19388005318786605`,-0.049097097428159986`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83556$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{{Directive[Thickness[0.002`],Opacity[1],GrayLevel[0.5`]],LineBox[
+{{-0.9905220846375031`,-0.13735355781840897`},{-1.0895742931012535`,-0.15108891360024987`}}],LineBox[
+{{-1.0895742931012535`,-0.15108891360024987`},{-1.1895742931012536`,-0.15108891360024987`}}]},{Directive[
+Opacity[1],GrayLevel[0.5`]],DiskBox[{-0.9905220846375031`,-0.13735355781840897`},
+0.016666666666666666`]},InsetBox[FormBox[StyleBox["\"Columbia Pictures\"",{},StripOnInput -> False],
+TraditionalForm],{-1.2291951764867537`,-0.15108891360024987`},NCache[ImageScaled[
+{1,Rational[1,2]}],ImageScaled[{1,0.5`}]]]}}}},Function[StatusArea[Slot[1],3]],TagBoxNote -> "3"],
+StyleBox["3",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[3,{}],"Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83564$83936,
+FEPrivate`Not[DynamicChart`click$83564$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83564$83936,{{{1.`,0.`},{0.`,1.`}},{-0.19810441692750064`,-0.027470711563681794`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83564$83936}]]],
+"DelayedClickEffect"],TagBox[GeometricTransformationBox[TagBox[TagBox[TooltipBox[
+TagBox[{{},{{},{{}}}},Function[StatusArea[Slot[1],1]],TagBoxNote -> "1"],StyleBox[
+"1",{},StripOnInput -> False]],Function[Annotation[Slot[1],Style[1,{}],"Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",FEPrivate`Set[DynamicChart`click$83572$83936,
+FEPrivate`Not[DynamicChart`click$83572$83936]]],PassEventsDown -> True,Method -> "Preemptive",PassEventsUp -> True}]],
+Dynamic[FEPrivate`If[DynamicChart`click$83572$83936,{{{1.`,0.`},{0.`,1.`}},{-0.1999240614049903`,-0.005510868473632469`}},
+{{1,0},{0,1}},{{1,0},{0,1}}],RuleDelayed[TrackedSymbols,{DynamicChart`click$83572$83936}]]],
+"DelayedClickEffect"]},{}}},{}},{},{}},RuleDelayed[DynamicModuleValues,{}]],{{{},{}}},{{{{},{},{},{}}},{}}},
+{DisplayFunction -> Identity,ContentSelectable -> False,GridLinesStyle -> Directive[
+GrayLevel[0.5`,0.4`]],PlotLabel -> FormBox["\"R\[EAcute]partition des films par distributeur\"",
+TraditionalForm],PlotRange -> {{-1.3`,1.3`},{-1.3`,1.3`}},PlotRangePadding -> Scaled[
+0.07333333333333333`]}],StandardForm],"Output",CellLabel -> "Out[22]= ",ExpressionUUID -> "1af9da8f-480e-46a8-ac8e-9a6adafbe082"]},
+Open],ExpressionUUID -> "62471aeb-c5d9-4c2a-86a1-381a2c57eb5e"],Cell[
+BoxData[{RowBox[
+{RowBox[{RowBox[{"distributorProfits"," ","="," ",RowBox[{"GroupBy","[",RowBox[{"data",","," ",RowBox[
+{RowBox[{"#","[",RowBox[{"[","9","]"}],"]"}]," ","&"}],","," ",RowBox[{RowBox[{"Total","[",RowBox[
+{RowBox[{RowBox[{RowBox[{"#","[",RowBox[{"[",RowBox[{"-","2"}],"]"}],"]"}]," ","-"," ",RowBox[
+{"#","[",RowBox[{"[",RowBox[{"-","3"}],"]"}],"]"}]}]," ","&"}]," ","/@"," ","#"}],"]"}]," ","&"}]}],"]"}]}],";"}]," "}],"\n",RowBox[
+{RowBox[{RowBox[{"sortedDistributorProfits"," ","="," ",RowBox[{"Sort","[",RowBox[
+{"distributorProfits",","," ",RowBox[{RowBox[{"#2"," ",">"," ","#1"}]," ","&"}]}],"]"}]}],";"}]," "}],"\n",RowBox[
+{RowBox[{"top5Distributors"," ","="," ",RowBox[{"Take","[",RowBox[{RowBox[{"SortBy","[",RowBox[
+{RowBox[{"Values","[","distributorProfits","]"}],","," ",RowBox[{RowBox[{"-",RowBox[
+{"Last","[","#","]"}]}]," ","&"}]}],"]"}],","," ","5"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"profitParDistributeur"," ","="," ",RowBox[{"{","\n",RowBox[{RowBox[{"{",RowBox[
+{"\"Walt Disney Studios Motion Pictures\"",","," ","8172000000"}],"}"}],",","\n",RowBox[
+{"{",RowBox[{"\"Warner Bros.\"",","," ","5678263055"}],"}"}],",","\n",RowBox[{"{",RowBox[
+{"\"Twentieth Century Fox\"",","," ","3208500000"}],"}"}],",","\n",RowBox[{"{",RowBox[
+{"\"Sony Pictures Entertainment\"",","," ","3043500000"}],"}"}],",","\n",RowBox[{"{",RowBox[
+{"\"Paramount Pictures\"",","," ","945000000"}],"}"}],",","\n",RowBox[{"{",RowBox[
+{"\"Universal Pictures\"",","," ","486000000"}],"}"}],",","\n",RowBox[{"{",RowBox[
+{"\"Columbia Pictures\"",","," ","382500000"}],"}"}],",","\n",RowBox[{"{",RowBox[
+{"\"20th Century Studios\"",","," ","100500000"}],"}"}],",","\n",RowBox[{"{",RowBox[
+{"\"Lions Gate Films\"",","," ","102000000"}],"}"}],",","\n",RowBox[{"{",RowBox[{"\"New World International\"",","," ","13500000"}],"}"}],",","\n",RowBox[
+{"{",RowBox[{"\"Millimeter Films\"",","," ","128187"}],"}"}],",","\n",RowBox[{"{",RowBox[
+{"\"Tri-Star Pictures\"",","," ",RowBox[{"-","15142497"}]}],"}"}]}],"\n","}"}]}],";"}],"\n",RowBox[
+{"Grid","[",RowBox[{RowBox[{"Prepend","[",RowBox[{"profitParDistributeur",","," ",RowBox[
+{"{",RowBox[{"\"Distributeur\"",","," ","\"Profit\""}],"}"}]}],"]"}],","," ",RowBox[
+{"Frame"," ","\[Rule]"," ","All"}]}],"]"}]}],"Input",CellLabel -> "In[38]:= ",ExpressionUUID -> "0b8c8644-c809-4c18-b46d-3207151656eb"],Cell[
+BoxData[
+TagBox[GridBox[{{"\"Distributeur\"","\"Profit\""},{"\"Walt Disney Studios Motion Pictures\"","8172000000"},{"\"Warner Bros.\"","5678263055"},{"\"Twentieth Century Fox\"","3208500000"},{"\"Sony Pictures Entertainment\"","3043500000"},{"\"Paramount Pictures\"","945000000"},{"\"Universal Pictures\"","486000000"},{"\"Columbia Pictures\"","382500000"},{"\"20th Century Studios\"","100500000"},{"\"Lions Gate Films\"","102000000"},{"\"New World International\"","13500000"},{"\"Millimeter Films\"","128187"},{"\"Tri-Star Pictures\"",RowBox[
+{"-","15142497"}]}},AutoDelete -> False,GridBoxFrame -> {"Columns" -> {{True}},"Rows" -> {{True}}},
+GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}}],"Grid"],
+StandardForm],"Output",CellLabel -> "Out[42]= ",ExpressionUUID -> "95e64f94-5a52-4e91-ade7-a84237a4f43b"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"Manipulate","[","\n"," ",RowBox[{RowBox[{"Module","[",RowBox[
+{RowBox[{"{",RowBox[{"selectedData",","," ","films"}],"}"}],",","\n","  ",RowBox[
+{RowBox[{"selectedData"," ","="," ",RowBox[{"Select","[",RowBox[{"data",","," ",RowBox[
+{RowBox[{RowBox[{"#","[",RowBox[{"[","9","]"}],"]"}]," ","=="," ","Distributeur"}]," ","&"}]}],"]"}]}],";","\n","  ",RowBox[
+{"films"," ","="," ",RowBox[{"selectedData","[",RowBox[{"[",RowBox[{"All",","," ",RowBox[
+{"{",RowBox[{"1",","," ","5",","," ","6"}],"}"}]}],"]"}],"]"}]}],";","\n","  ",RowBox[
+{"profits"," ","="," ",RowBox[{"Transpose","[",RowBox[{"{",RowBox[{RowBox[{"films","[",RowBox[
+{"[",RowBox[{"All",","," ","1"}],"]"}],"]"}],","," ",RowBox[{RowBox[{"films","[",RowBox[
+{"[",RowBox[{"All",","," ","2"}],"]"}],"]"}]," ","-"," ",RowBox[{"films","[",RowBox[
+{"[",RowBox[{"All",","," ","3"}],"]"}],"]"}]}]}],"}"}],"]"}]}],";","\n","  ",RowBox[
+{"Grid","[",RowBox[{RowBox[{"Prepend","[",RowBox[{"profits",","," ",RowBox[{"{",RowBox[
+{"\"Film\"",","," ","\"Profit\""}],"}"}]}],"]"}],","," ",RowBox[{"Frame"," ","\[Rule]"," ","All"}],","," ",RowBox[
+{"Alignment"," ","\[Rule]"," ","Left"}]}],"]"}]}]}],"\n"," ","]"}],",","\n"," ",RowBox[
+{"{",RowBox[{RowBox[{"{",RowBox[{"Distributeur",","," ","\"Walt Disney Studios Motion Pictures\""}],"}"}],","," ","\n","  ",RowBox[
+{"{",RowBox[{"\"Warner Bros.\"",","," ","\"Twentieth Century Fox\"",","," ","\"Sony Pictures Entertainment\"",","," ","\n","   ","\"Paramount Pictures\"",","," ","\"Universal Pictures\"",","," ","\"Columbia Pictures\"",","," ","\n","   ","\"20th Century Studios\"",","," ","\"Lions Gate Films\"",","," ","\"New World International\"",","," ","\n","   ","\"Millimeter Films\"",","," ","\"Tri-Star Pictures\""}],"}"}]}],"}"}]}],"\n","]"}]],
+"Input",CellLabel -> "In[62]:= ",ExpressionUUID -> "cd90fab3-41e1-425f-a193-5108abbf3911"],Cell[
+BoxData[
+TagBox[StyleBox[DynamicModuleBox[{Set[Distributeur$$,"Universal Pictures"],Set[Typeset`show$$,
+True],Set[Typeset`bookmarkList$$,{}],Set[Typeset`bookmarkMode$$,"Menu"],Typeset`animator$$,Set[
+Typeset`animvar$$,1],Set[Typeset`name$$,"\"untitled\""],Set[Typeset`specs$$,{{{Hold[
+Distributeur$$],"Walt Disney Studios Motion Pictures"},{"Warner Bros.","Twentieth Century Fox","Sony Pictures Entertainment","Paramount Pictures","Universal Pictures","Columbia Pictures","20th Century Studios","Lions Gate Films","New World International","Millimeter Films","Tri-Star Pictures"},ControlType -> PopupMenu}}],Set[
+Typeset`size$$,Automatic],Set[Typeset`update$$,0],Set[Typeset`initDone$$,False],Set[
+Typeset`skipInitDone$$,True]},DynamicBox[Manipulate`ManipulateBoxes[1,StandardForm,
+RuleDelayed["Variables",{Set[Distributeur$$,"Walt Disney Studios Motion Pictures"]}],
+RuleDelayed["ControllerVariables",{}],RuleDelayed["OtherVariables",{Typeset`show$$,Typeset`bookmarkList$$,Typeset`bookmarkMode$$,Typeset`animator$$,Typeset`animvar$$,Typeset`name$$,Typeset`specs$$,Typeset`size$$,Typeset`update$$,Typeset`initDone$$,Typeset`skipInitDone$$}],
+RuleDelayed["Body",Module[{selectedData$,films$},CompoundExpression[Set[selectedData$,
+Select[data,Function[Equal[Part[Slot[1],9],Distributeur$$]]]],Set[films$,Part[selectedData$,
+All,{1,5,6}]],Set[profits,Transpose[{Part[films$,All,1],Plus[Part[films$,All,2],Times[
+-1,Part[films$,All,3]]]}]],Grid[Prepend[profits,{"Film","Profit"}],Frame -> All,Alignment -> Left]]]],
+RuleDelayed["Specifications",{{{Distributeur$$,"Walt Disney Studios Motion Pictures"},{"Warner Bros.","Twentieth Century Fox","Sony Pictures Entertainment","Paramount Pictures","Universal Pictures","Columbia Pictures","20th Century Studios","Lions Gate Films","New World International","Millimeter Films","Tri-Star Pictures"}}}],
+RuleDelayed["Options",{}],RuleDelayed["DefaultOptions",{}]],SingleEvaluation -> True],
+RuleDelayed[DynamicModuleValues,{}],RuleDelayed[Deinitialization,None],RuleDelayed[
+UntrackedVariables,{Typeset`size$$}],SynchronousInitialization -> True,RuleDelayed[
+UnsavedVariables,{Typeset`initDone$$}],RuleDelayed[UndoTrackedVariables,{Typeset`show$$,Typeset`bookmarkMode$$}],
+ExpressionUUID -> "d3c5ce26-1ca8-4117-ac1d-2d1a4fa3cd74"],"Manipulate",Deployed -> True,
+StripOnInput -> False],Manipulate`InterpretManipulate[1]],StandardForm],"Output",
+CellLabel -> "Out[62]= ",ExpressionUUID -> "cb3fb2d1-c7a2-46a4-8b2f-443342ab5254"]},
+Open],ExpressionUUID -> "89836177-bb44-4ad0-b984-3341725fc4cc"]},Open],ExpressionUUID -> "42ecdd92-d753-4afd-b666-4ea0c6c6173a"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Corr\[EAcute]lation",StyleBox[RowBox[{" "," "}]]}],"Title",ExpressionUUID -> "af144f43-76ab-4257-9bb1-3901099fd8f6"],Cell[
+BoxData[
+{RowBox[{RowBox[{"dataMarvel"," ","="," ",RowBox[{"Select","[",RowBox[{RowBox[{"data","[",RowBox[
+{"[","13","]"}],"]"}]," ","=="," ","\"Marvel\""}],"]"}]}],";"}],"\n",RowBox[{RowBox[
+{"dataDC"," ","="," ",RowBox[{"Select","[",RowBox[{"data",","," ",RowBox[{RowBox[
+{RowBox[{"#","[",RowBox[{"[","6","]"}],"]"}]," ","=="," ","\"DC\""}]," ","&"}]}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"rottenTomatoesScores"," ","="," ",RowBox[{"data","[",RowBox[{"[",RowBox[
+{"All",","," ","16"}],"]"}],"]"}]}],";"}],"\n",RowBox[{RowBox[{"boxOfficeGross"," ","="," ",RowBox[
+{"data","[",RowBox[{"[",RowBox[{"All",","," ","5"}],"]"}],"]"}]}],";"}]}],"Input",
+CellLabel -> "In[51]:= ",ExpressionUUID -> "0125eeda-0275-4768-aae2-9450bcd58460"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"\n",RowBox[{"ListPlot","[",RowBox[{RowBox[{"Tooltip","[",RowBox[
+{"Transpose","[",RowBox[{"{",RowBox[{"rottenTomatoesScores",","," ","boxOfficeGross"}],"}"}],"]"}],"]"}],","," ","\n"," ",RowBox[
+{"PlotStyle"," ","\[Rule]"," ",RowBox[{"AbsolutePointSize","[","8","]"}]}],","," ","\n"," ",RowBox[
+{"PlotLabel"," ","\[Rule]"," ","\"Relation entre les scores Rotten Tomatoes et les recettes au box-office\""}],",","\n"," ",RowBox[
+{"FrameLabel"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"\"Score Rotten Tomatoes\"",","," ","\"Recettes mondiales\""}],"}"}]}],",","\n"," ",RowBox[
+{"PlotTheme"," ","\[Rule]"," ","\"Detailed\""}],",","\n",RowBox[{"ImageSize"," ","\[Rule]"," ","Large"}],",","\n"," ",RowBox[
+{"PlotLegends"," ","\[Rule]"," ",RowBox[{"Placed","[",RowBox[{"Automatic",","," ","Right"}],"]"}]}]}],"\n","]"}]}]],
+"Input",CellLabel -> "In[59]:= ",ExpressionUUID -> "81f52140-7b0e-4146-a5c9-cfdad791ec2c"],Cell[
+BoxData[
+GraphicsBox[{{},{{TagBox[{Directive[PointSize[0.009166666666666668`],RGBColor[0.368417`,
+0.506779`,0.709798`],AbsoluteThickness[2],AbsolutePointSize[8]],PointBox[CompressedData[
+"1:eJxNVA1M1GUY/8chGZGneCIfIlzoIDAqz9Qiitc0GaVMbDkNnFgynTU8XLYA6885U0klZ2pJggI6VATRuINCdt3BHceHHh8TCjUQJiyID0VwaNY9Dz823o1xv//zvM/H7/k9r3pzYswWJ0mStI4/+t+SuyPctWVWhOPn0EBPsXDlD9MJf3ik9rxIURWu7EiWCD/xefGoCGeHP99xYGPh8u2wDxK+7O+tA37C9qb2VMQzEJaM1ulib++a0rl7Ayneerf9pSKP0ue6EpaW/pwqHEaHB+MITWMR7BxfCoj+SIwExWaYHrJ9V6byF+EAji9PyR45kFAgXiJzUDn7D38dJhjGPkv+lWmR2eLkT3SUhCOrzxcjngvh9n3JOcJM4UyzCbtoj1eLBD5OhA+qY88K6k5V+ALh8FdWTdTP/W7QhV9CPWNcz7JZ6eiX8sk52/ZYwd/fZF+gPTvBJ/NrjPoyW0RS+JUPyT741cvfgU/OP+j67UUh8XEmrMvcqJ/MV8WGjqvI9wzhj4u0vwkNn1GK1/NZtAH1cr4r6csvot/nqb6E0IIa1M/5QpqfFiM+6UF+f8UXv4sY/sD9bg35vkjU19Eh/cjDG6dcx/1Gsp++EP+J4HY6Rgi/meh1TvRReb0Kim9PfUsP/qfSfVvYjyahZULqeX53az9Fv2SXvEOrf8X8uL/7snMJ9PWA/IOuv1eAfqeQPTTJQ49+uZ+tysyJ+fsQvnHjzE3Ml/iT1x46boFeZjhwRNyiEDv69STsq/RtFOP7wnoarX9khh6IP+mmpawU/tMIu69eYgY/zN83J6OqYHcj7OWjrkI81pOuPcyC+t3JnvaamxXz9+D5GwaawR/rN859uAL1M79O8Yq8cf+xYLof1xZjBX+c74+2aTWIR/El58DFDcDM/wedrxuFHwtoButnaK0F8+D3YNcCTSXq4/x+HaeuQG9ehFtGd5qgX7ovHxi4ZkM8rv/alsPVwCrer3lhNahvJuF1ibttk+YrK9JKzLDTvIyvZvg2Iz7lM2asO3YH+vQm//Xzu6qAiX/589OHTdAX52uPerwf+dVkj962xya4fRX3O9jfrce85lD8q5uDG7AfvuT/l9MtO/jgeXUG95UA+5E9O62tC+/PMM2j/P7sQtRL8aTEkdv28fxZGvJfeG/mRDzeh/7klHzor5vu2+cn7QPfvYQ97Usw3+RHhLsP5ujRzz+E77bOyUM+3o9YnbkM8XnePX6LKxDvMfkrXEYN43wtDaB+G97NvYV9Zf4CKxVW6JPjmeSRXMyD35usf1PqoGfWT/72S5bJ79VYQEU+9PEf5VMe2mEA5n1Z9namDfvL/but2FSOfobIv7WxJxt2fp/8VRob9pn0IG9644dK6IXfy/gD6svon+/7z23Kwnz7CUdUpedDD/z+rdrZWQa++f2oW/jcCfE/Z4qT9A=="]]},
+Function[Annotation[Slot[1],"Charting`Private`Tag#1"]]]},{TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.46`,3.00478449`*^8}}]},RowBox[{"{",RowBox[{"5.46`",",","300478449"}],"}"}]],
+Function[Annotation[Slot[1],{5.46`,300478449},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.01`,2.16385706`*^8}}]},RowBox[{"{",RowBox[{"4.01`",",","216385706"}],"}"}]],
+Function[Annotation[Slot[1],{4.01`,216385706},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.06`,8.0250623`*^7}}]},RowBox[{"{",RowBox[{"2.06`",",","80250623"}],"}"}]],
+Function[Annotation[Slot[1],{2.06`,80250623},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.41`,1.4296438`*^7}}]},RowBox[{"{",RowBox[{"0.41`",",","14296438"}],"}"}]],
+Function[Annotation[Slot[1],{0.41`,14296438},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.03`,3.7962774`*^7}}]},RowBox[{"{",RowBox[{"1.03`",",","37962774"}],"}"}]],
+Function[Annotation[Slot[1],{1.03`,37962774},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.78`,3.028102`*^7}}]},RowBox[{"{",RowBox[{"1.78`",",","30281020"}],"}"}]],
+Function[Annotation[Slot[1],{1.78`,30281020},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.09`,274928.`}}]},RowBox[{"{",RowBox[{"0.09`",",","274928"}],"}"}]],
+Function[Annotation[Slot[1],{0.09`,274928},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{11.76`,4.11569241`*^8}}]},RowBox[{"{",RowBox[{"11.76`",",","411569241"}],"}"}]],
+Function[Annotation[Slot[1],{11.76`,411569241},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.33`,3.`*^7}}]},RowBox[{"{",RowBox[{"3.33`",",","30000000"}],"}"}]],
+Function[Annotation[Slot[1],{3.33`,30000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.34`,2.66934688`*^8}}]},RowBox[{"{",RowBox[{"3.34`",",","266934688"}],"}"}]],
+Function[Annotation[Slot[1],{3.34`,266934688},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.04`,5848204.`}}]},RowBox[{"{",RowBox[{"1.04`",",","5848204"}],"}"}]],
+Function[Annotation[Slot[1],{1.04`,5848204},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.37`,3.36567158`*^8}}]},RowBox[{"{",RowBox[{"3.37`",",","336567158"}],"}"}]],
+Function[Annotation[Slot[1],{3.37`,336567158},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.91`,2.38253988`*^8}}]},RowBox[{"{",RowBox[{"1.91`",",","238253988"}],"}"}]],
+Function[Annotation[Slot[1],{1.91`,238253988},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.11`,1801972.`}}]},RowBox[{"{",RowBox[{"0.11`",",","1801972"}],"}"}]],
+Function[Annotation[Slot[1],{0.11`,1801972},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.92`,1.31211377`*^8}}]},RowBox[{"{",RowBox[{"2.92`",",","131211377"}],"}"}]],
+Function[Annotation[Slot[1],{2.92`,131211377},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.95`,2.96339528`*^8}}]},RowBox[{"{",RowBox[{"3.95`",",","296339528"}],"}"}]],
+Function[Annotation[Slot[1],{3.95`,296339528},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.87`,1.55010032`*^8}}]},RowBox[{"{",RowBox[{"2.87`",",","155010032"}],"}"}]],
+Function[Annotation[Slot[1],{2.87`,155010032},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.94`,8.25025036`*^8}}]},RowBox[{"{",RowBox[{"5.94`",",","825025036"}],"}"}]],
+Function[Annotation[Slot[1],{5.94`,825025036},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.3`,1.79179718`*^8}}]},RowBox[{"{",RowBox[{"2.3`",",","179179718"}],"}"}]],
+Function[Annotation[Slot[1],{2.3`,179179718},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.71`,4.07711549`*^8}}]},RowBox[{"{",RowBox[{"3.71`",",","407711549"}],"}"}]],
+Function[Annotation[Slot[1],{3.71`,407711549},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.79`,2.45285165`*^8}}]},RowBox[{"{",RowBox[{"1.79`",",","245285165"}],"}"}]],
+Function[Annotation[Slot[1],{1.79`,245285165},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.66`,5.4700105`*^7}}]},RowBox[{"{",RowBox[{"1.66`",",","54700105"}],"}"}]],
+Function[Annotation[Slot[1],{1.66`,54700105},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.94`,7.88976453`*^8}}]},RowBox[{"{",RowBox[{"3.94`",",","788976453"}],"}"}]],
+Function[Annotation[Slot[1],{3.94`,788976453},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.82`,8.2402379`*^7}}]},RowBox[{"{",RowBox[{"0.82`",",","82402379"}],"}"}]],
+Function[Annotation[Slot[1],{0.82`,82402379},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.03`,1.31977904`*^8}}]},RowBox[{"{",RowBox[{"2.03`",",","131977904"}],"}"}]],
+Function[Annotation[Slot[1],{2.03`,131977904},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.33`,5.6995646`*^7}}]},RowBox[{"{",RowBox[{"1.33`",",","56995646"}],"}"}]],
+Function[Annotation[Slot[1],{1.33`,56995646},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.31`,2.30884728`*^8}}]},RowBox[{"{",RowBox[{"2.31`",",","230884728"}],"}"}]],
+Function[Annotation[Slot[1],{2.31`,230884728},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.5`,3.75298946`*^8}}]},RowBox[{"{",RowBox[{"2.5`",",","375298946"}],"}"}]],
+Function[Annotation[Slot[1],{2.5`,375298946},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.34`,3.33535934`*^8}}]},RowBox[{"{",RowBox[{"3.34`",",","333535934"}],"}"}]],
+Function[Annotation[Slot[1],{3.34`,333535934},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.19`,4.60435291`*^8}}]},RowBox[{"{",RowBox[{"2.19`",",","460435291"}],"}"}]],
+Function[Annotation[Slot[1],{2.19`,460435291},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.45`,3.91081192`*^8}}]},RowBox[{"{",RowBox[{"1.45`",",","391081192"}],"}"}]],
+Function[Annotation[Slot[1],{1.45`,391081192},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.08`,2.28738393`*^8}}]},RowBox[{"{",RowBox[{"2.08`",",","228738393"}],"}"}]],
+Function[Annotation[Slot[1],{2.08`,228738393},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.47`,8.94983373`*^8}}]},RowBox[{"{",RowBox[{"3.47`",",","894983373"}],"}"}]],
+Function[Annotation[Slot[1],{3.47`,894983373},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.32`,3.01913131`*^8}}]},RowBox[{"{",RowBox[{"2.32`",",","301913131"}],"}"}]],
+Function[Annotation[Slot[1],{2.32`,301913131},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.18`,5.85796247`*^8}}]},RowBox[{"{",RowBox[{"4.18`",",","585796247"}],"}"}]],
+Function[Annotation[Slot[1],{4.18`,585796247},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.77`,2.64770996`*^8}}]},RowBox[{"{",RowBox[{"1.77`",",","264770996"}],"}"}]],
+Function[Annotation[Slot[1],{1.77`,264770996},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.45`,1.007336937`*^9}}]},RowBox[{"{",RowBox[{"5.45`",",","1007336937"}],"}"}]],
+Function[Annotation[Slot[1],{5.45`,1007336937},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.29`,1.0161493`*^7}}]},RowBox[{"{",RowBox[{"0.29`",",","10161493"}],"}"}]],
+Function[Annotation[Slot[1],{0.29`,10161493},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.43`,1.85382813`*^8}}]},RowBox[{"{",RowBox[{"1.43`",",","185382813"}],"}"}]],
+Function[Annotation[Slot[1],{1.43`,185382813},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.49`,3.73062864`*^8}}]},RowBox[{"{",RowBox[{"2.49`",",","373062864"}],"}"}]],
+Function[Annotation[Slot[1],{2.49`,373062864},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.12`,6.23933331`*^8}}]},RowBox[{"{",RowBox[{"3.12`",",","623933331"}],"}"}]],
+Function[Annotation[Slot[1],{3.12`,623933331},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.23`,1.0903312`*^7}}]},RowBox[{"{",RowBox[{"0.23`",",","10903312"}],"}"}]],
+Function[Annotation[Slot[1],{0.23`,10903312},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.`,4.49326618`*^8}}]},RowBox[{"{",RowBox[{"3.`",",","449326618"}],"}"}]],
+Function[Annotation[Slot[1],{3.`,449326618},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.2`,3.5261669`*^8}}]},RowBox[{"{",RowBox[{"2.2`",",","352616690"}],"}"}]],
+Function[Annotation[Slot[1],{2.2`,352616690},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.19`,2.37201172`*^8}}]},RowBox[{"{",RowBox[{"1.19`",",","237201172"}],"}"}]],
+Function[Annotation[Slot[1],{1.19`,237201172},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.65`,3.70569774`*^8}}]},RowBox[{"{",RowBox[{"2.65`",",","370569774"}],"}"}]],
+Function[Annotation[Slot[1],{2.65`,370569774},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.33`,1.3256393`*^8}}]},RowBox[{"{",RowBox[{"2.33`",",","132563930"}],"}"}]],
+Function[Annotation[Slot[1],{2.33`,132563930},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{6.9`,1.518812988`*^9}}]},RowBox[{"{",RowBox[{"6.9`",",","1518812988"}],"}"}]],
+Function[Annotation[Slot[1],{6.9`,1518812988},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.3`,7.57930663`*^8}}]},RowBox[{"{",RowBox[{"3.3`",",","757930663"}],"}"}]],
+Function[Annotation[Slot[1],{3.3`,757930663},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.34`,1.085067637`*^9}}]},RowBox[{"{",RowBox[{"4.34`",",","1085067637"}],"}"}]],
+Function[Annotation[Slot[1],{4.34`,1085067637},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{6.08`,1.215577205`*^9}}]},RowBox[{"{",RowBox[{"6.08`",",","1215577205"}],"}"}]],
+Function[Annotation[Slot[1],{6.08`,1215577205},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.98`,6.70145518`*^8}}]},RowBox[{"{",RowBox[{"2.98`",",","670145518"}],"}"}]],
+Function[Annotation[Slot[1],{2.98`,670145518},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.46`,4.14828246`*^8}}]},RowBox[{"{",RowBox[{"3.46`",",","414828246"}],"}"}]],
+Function[Annotation[Slot[1],{3.46`,414828246},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.79`,6.4478314`*^8}}]},RowBox[{"{",RowBox[{"3.79`",",","644783140"}],"}"}]],
+Function[Annotation[Slot[1],{3.79`,644783140},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.2`,7.14421503`*^8}}]},RowBox[{"{",RowBox[{"4.2`",",","714421503"}],"}"}]],
+Function[Annotation[Slot[1],{4.2`,714421503},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.54`,7.08982323`*^8}}]},RowBox[{"{",RowBox[{"3.54`",",","708982323"}],"}"}]],
+Function[Annotation[Slot[1],{3.54`,708982323},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.73`,7.460457`*^8}}]},RowBox[{"{",RowBox[{"3.73`",",","746045700"}],"}"}]],
+Function[Annotation[Slot[1],{3.73`,746045700},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.55`,7.73350147`*^8}}]},RowBox[{"{",RowBox[{"4.55`",",","773350147"}],"}"}]],
+Function[Annotation[Slot[1],{4.55`,773350147},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.62`,1.405018048`*^9}}]},RowBox[{"{",RowBox[{"5.62`",",","1405018048"}],"}"}]],
+Function[Annotation[Slot[1],{5.62`,1405018048},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.99`,5.19311965`*^8}}]},RowBox[{"{",RowBox[{"3.99`",",","519311965"}],"}"}]],
+Function[Annotation[Slot[1],{3.99`,519311965},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.4`,1.67882881`*^8}}]},RowBox[{"{",RowBox[{"1.4`",",","167882881"}],"}"}]],
+Function[Annotation[Slot[1],{1.4`,167882881},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{13.49`,7.82612155`*^8}}]},RowBox[{"{",RowBox[{"13.49`",",","782612155"}],"}"}]],
+Function[Annotation[Slot[1],{13.49`,782612155},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.5`,8.74362803`*^8}}]},RowBox[{"{",RowBox[{"3.5`",",","874362803"}],"}"}]],
+Function[Annotation[Slot[1],{3.5`,874362803},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.62`,1.155046416`*^9}}]},RowBox[{"{",RowBox[{"4.62`",",","1155046416"}],"}"}]],
+Function[Annotation[Slot[1],{4.62`,1155046416},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.06`,5.43934105`*^8}}]},RowBox[{"{",RowBox[{"3.06`",",","543934105"}],"}"}]],
+Function[Annotation[Slot[1],{3.06`,543934105},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.28`,7.49200054`*^8}}]},RowBox[{"{",RowBox[{"4.28`",",","749200054"}],"}"}]],
+Function[Annotation[Slot[1],{4.28`,749200054},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.11`,6.77796076`*^8}}]},RowBox[{"{",RowBox[{"4.11`",",","677796076"}],"}"}]],
+Function[Annotation[Slot[1],{4.11`,677796076},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.9`,3.12336671`*^8}}]},RowBox[{"{",RowBox[{"3.9`",",","312336671"}],"}"}]],
+Function[Annotation[Slot[1],{3.9`,312336671},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{6.38`,6.1917995`*^8}}]},RowBox[{"{",RowBox[{"6.38`",",","619179950"}],"}"}]],
+Function[Annotation[Slot[1],{6.38`,619179950},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.32`,8.63756051`*^8}}]},RowBox[{"{",RowBox[{"4.32`",",","863756051"}],"}"}]],
+Function[Annotation[Slot[1],{4.32`,863756051},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.53`,8.23970682`*^8}}]},RowBox[{"{",RowBox[{"5.53`",",","823970682"}],"}"}]],
+Function[Annotation[Slot[1],{5.53`,823970682},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.03`,8.80166924`*^8}}]},RowBox[{"{",RowBox[{"5.03`",",","880166924"}],"}"}]],
+Function[Annotation[Slot[1],{5.03`,880166924},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.75`,8.55301806`*^8}}]},RowBox[{"{",RowBox[{"4.75`",",","855301806"}],"}"}]],
+Function[Annotation[Slot[1],{4.75`,855301806},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.2`,6.61324295`*^8}}]},RowBox[{"{",RowBox[{"2.2`",",","661324295"}],"}"}]],
+Function[Annotation[Slot[1],{2.2`,661324295},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{6.75`,1.349926083`*^9}}]},RowBox[{"{",RowBox[{"6.75`",",","1349926083"}],"}"}]],
+Function[Annotation[Slot[1],{6.75`,1349926083},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{6.32`,2.052415039`*^9}}]},RowBox[{"{",RowBox[{"6.32`",",","2052415039"}],"}"}]],
+Function[Annotation[Slot[1],{6.32`,2052415039},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{6.68`,7.34546611`*^8}}]},RowBox[{"{",RowBox[{"6.68`",",","734546611"}],"}"}]],
+Function[Annotation[Slot[1],{6.68`,734546611},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.84`,6.22674139`*^8}}]},RowBox[{"{",RowBox[{"3.84`",",","622674139"}],"}"}]],
+Function[Annotation[Slot[1],{3.84`,622674139},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.24`,5.2390236`*^7}}]},RowBox[{"{",RowBox[{"5.24`",",","52390236"}],"}"}]],
+Function[Annotation[Slot[1],{5.24`,52390236},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{8.56`,8.56085151`*^8}}]},RowBox[{"{",RowBox[{"8.56`",",","856085151"}],"}"}]],
+Function[Annotation[Slot[1],{8.56`,856085151},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.27`,3.84298736`*^8}}]},RowBox[{"{",RowBox[{"4.27`",",","384298736"}],"}"}]],
+Function[Annotation[Slot[1],{4.27`,384298736},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{7.2`,1.151961807`*^9}}]},RowBox[{"{",RowBox[{"7.2`",",","1151961807"}],"}"}]],
+Function[Annotation[Slot[1],{7.2`,1151961807},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{7.44`,1.131416446`*^9}}]},RowBox[{"{",RowBox[{"7.44`",",","1131416446"}],"}"}]],
+Function[Annotation[Slot[1],{7.44`,1131416446},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.68`,3.67799011`*^8}}]},RowBox[{"{",RowBox[{"3.68`",",","367799011"}],"}"}]],
+Function[Annotation[Slot[1],{3.68`,367799011},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{7.86`,2.7994391`*^9}}]},RowBox[{"{",RowBox[{"7.86`",",","2799439100"}],"}"}]],
+Function[Annotation[Slot[1],{7.86`,2799439100},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.26`,2.52442974`*^8}}]},RowBox[{"{",RowBox[{"1.26`",",","252442974"}],"}"}]],
+Function[Annotation[Slot[1],{1.26`,252442974},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{7.07`,1.131927996`*^9}}]},RowBox[{"{",RowBox[{"7.07`",",","1131927996"}],"}"}]],
+Function[Annotation[Slot[1],{7.07`,1131927996},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{19.62`,1.078958282`*^9}}]},RowBox[{"{",RowBox[{"19.62`",",","1078958282"}],"}"}]],
+Function[Annotation[Slot[1],{19.62`,1078958282},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.43`,2.05372791`*^8}}]},RowBox[{"{",RowBox[{"2.43`",",","205372791"}],"}"}]],
+Function[Annotation[Slot[1],{2.43`,205372791},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.73`,4.9169594`*^7}}]},RowBox[{"{",RowBox[{"0.73`",",","49169594"}],"}"}]],
+Function[Annotation[Slot[1],{0.73`,49169594},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.85`,1.69601036`*^8}}]},RowBox[{"{",RowBox[{"0.85`",",","169601036"}],"}"}]],
+Function[Annotation[Slot[1],{0.85`,169601036},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.53`,3.79751655`*^8}}]},RowBox[{"{",RowBox[{"1.53`",",","379751655"}],"}"}]],
+Function[Annotation[Slot[1],{1.53`,379751655},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.91`,1.68717425`*^8}}]},RowBox[{"{",RowBox[{"0.91`",",","168717425"}],"}"}]],
+Function[Annotation[Slot[1],{0.91`,168717425},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.16`,4.32243292`*^8}}]},RowBox[{"{",RowBox[{"2.16`",",","432243292"}],"}"}]],
+Function[Annotation[Slot[1],{2.16`,432243292},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.61`,5.06863592`*^8}}]},RowBox[{"{",RowBox[{"4.61`",",","506863592"}],"}"}]],
+Function[Annotation[Slot[1],{4.61`,506863592},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.7`,4.02064899`*^8}}]},RowBox[{"{",RowBox[{"1.7`",",","402064899"}],"}"}]],
+Function[Annotation[Slot[1],{1.7`,402064899},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{9.61`,1.921847111`*^9}}]},RowBox[{"{",RowBox[{"9.61`",",","1921847111"}],"}"}]],
+Function[Annotation[Slot[1],{9.61`,1921847111},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.86`,7.72245583`*^8}}]},RowBox[{"{",RowBox[{"3.86`",",","772245583"}],"}"}]],
+Function[Annotation[Slot[1],{3.86`,772245583},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.23`,1.67460961`*^8}}]},RowBox[{"{",RowBox[{"2.23`",",","167460961"}],"}"}]],
+Function[Annotation[Slot[1],{2.23`,167460961},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.25`,9.55775804`*^8}}]},RowBox[{"{",RowBox[{"3.25`",",","955775804"}],"}"}]],
+Function[Annotation[Slot[1],{3.25`,955775804},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.04`,7.60928081`*^8}}]},RowBox[{"{",RowBox[{"3.04`",",","760928081"}],"}"}]],
+Function[Annotation[Slot[1],{3.04`,760928081},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.31`,2.07557117`*^8}}]},RowBox[{"{",RowBox[{"2.31`",",","207557117"}],"}"}]],
+Function[Annotation[Slot[1],{2.31`,207557117},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.97`,3.93252111`*^8}}]},RowBox[{"{",RowBox[{"1.97`",",","393252111"}],"}"}]],
+Function[Annotation[Slot[1],{1.97`,393252111},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.44`,8.59208836`*^8}}]},RowBox[{"{",RowBox[{"3.44`",",","859208836"}],"}"}]],
+Function[Annotation[Slot[1],{3.44`,859208836},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.38`,4.7607118`*^8}}]},RowBox[{"{",RowBox[{"2.38`",",","476071180"}],"}"}]],
+Function[Annotation[Slot[1],{2.38`,476071180},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.07`,1.33838006`*^8}}]},RowBox[{"{",RowBox[{"1.07`",",","133838006"}],"}"}]],
+Function[Annotation[Slot[1],{1.07`,133838006},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.38`,8.45555777`*^8}}]},RowBox[{"{",RowBox[{"3.38`",",","845555777"}],"}"}]],
+Function[Annotation[Slot[1],{3.38`,845555777},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{6.91`,6.90516673`*^8}}]},RowBox[{"{",RowBox[{"6.91`",",","690516673"}],"}"}]],
+Function[Annotation[Slot[1],{6.91`,690516673},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.35`,2.70633313`*^8}}]},RowBox[{"{",RowBox[{"1.35`",",","270633313"}],"}"}]],
+Function[Annotation[Slot[1],{1.35`,270633313},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.08`,1.29288072`*^8}}]},RowBox[{"{",RowBox[{"1.08`",",","129288072"}],"}"}]],
+Function[Annotation[Slot[1],{1.08`,129288072},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{0.94`,2.05873824`*^8}}]},RowBox[{"{",RowBox[{"0.94`",",","205873824"}],"}"}]],
+Function[Annotation[Slot[1],{0.94`,205873824},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.12`,4.34336589`*^8}}]},RowBox[{"{",RowBox[{"2.12`",",","434336589"}],"}"}]],
+Function[Annotation[Slot[1],{2.12`,434336589},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.21`,9.6619699`*^7}}]},RowBox[{"{",RowBox[{"1.21`",",","96619699"}],"}"}]],
+Function[Annotation[Slot[1],{1.21`,96619699},"Tooltip"]]]}},{{},{}}},PlotRangePadding -> {{Scaled[
+0.02`],Scaled[0.02`]},{Scaled[0.02`],Scaled[0.05`]}},Frame -> {{True,True},{True,True}},
+PlotRange -> {{0,11.55`},{0,1.949176195`*^9}},ImageSize -> Large,Ticks -> {Automatic,Automatic},
+AxesOrigin -> {0,0},PlotRangeClipping -> True,Method -> CompressedData["1:eJzNlmtMFFcUxwdFq8FXfQU1Gok2okltDYmNX7xF0BUF2bJg0mpih907cOXu3PXcGWXxm9VEjSZNJb5q6iNRU2v5UNFUU74Y335om4hafIEPkBQjRKNfRD13VpZ1WdbXfPAmO3tm7tzfOfd/T+acjFJRZAzWNE2m4iWfScvo03VXZHPqS0Mju5JJrx4IMLPMSFGz/fHi8+ucBmD1yBpPU1U1iVs2Eo1caug2t+YI2wzoEPZZYU7lQMWzLRHULeaPWzS2e5EH9FA588s806Kg+y0mTKNvkjA/QWMxBYnvQZYzHsWHNByNYmRVFAhbUq+QzKH2iaU6RjHYVPZDY57OJU3gaK5hUL8lkwak9jmflZVz/FkR1Xp5U3kCVEMw9TxuckgsxiuY+QEsFVIuiBBnJpWv7zuBVAZQaggI5tggBRSIAI2Kk4Ab4rqfBqlpJeWq0Ct9SrZszhPMhX3qdpEw410M686MAirLnVSKCPGpgpVKwW2LOvr4WBVl/XvuPgbh5cKKIIb2DNZRiQEeMFtJI0c8QDE8c3IEFwChrT/dm1x9hcCMra3b1n/VSODs2u0LDx1rJj0DKsYUrkCxZcxxvImff2pJy63pbQSer25v2L/5DoEjO2umnJh+0iW+1vxdrfagiYD9e11hSUYzgTE/1t3s7DjnEv/S0SezS9Y9IHD9i92H02uuEsj0pOz7/swFl/j712w8tKwVZe/Y9fnE2gk3CbCN2sFVK9zSv+jojdRbtfcJ7Coc/1v1L9cItI/Z8M+AmSdc4m8ZN/fy2AWYPzWlHT+fvIDnu+dGxmltYKs7fKYgoDnjPmHqz524//r2h6clx+8SqOiYqp3JwnOdNHpG25cH7rikCx33Z197wW3MywmjXqw6hYb2arjDn99UhaUK8zJi1JNXdeKiS/FPm/VZ7vCD/xH4uv7xN57axi7+/y7xRdrewcszHhIoz3nWsuYu5k1D/d+DGs7+4RJ/k7Yi+/iWFgLHHnVeqmy9TCB/5qKlF9MbXeLv82ZNanj4LwFH/ib87pRdP1+XWXntLfnRD7nqVnKxf2DmO/YkykO0RMyzTaercCqsL6hzHp2KWzZIGbpZRntzt3OHGr/GuxuBRmHIYkFEqopToEMFdii9VVH1ep7p53aARgs+enPcYw0GrK2R+p+kQXhzi/WOQY1WzoUA3LduUVksBFerhZm8fxjq5ILEpiDcpXNENZUR0SevE6LzeQHcKrPC3fNeHWLaHh+G7XzlnMv7rEuQVCOcjYYYDSzWuU0/1qhfApPUJTw="],
+GridLines -> {Automatic,Automatic},FrameStyle -> Automatic,GridLinesStyle -> Directive[
+GrayLevel[0.4`,0.5`],AbsoluteThickness[1],AbsoluteDashing[{1,2}]],AspectRatio -> NCache[
+Power[GoldenRatio,-1],0.6180339887498948`],AxesLabel -> {None,None},PlotLabel -> FormBox[
+"\"Relation entre les scores Rotten Tomatoes et les recettes au box-office\"",TraditionalForm],
+FrameLabel -> {{FormBox[TagBox["\"Recettes mondiales\"",HoldForm],TraditionalForm],None},{FormBox[
+TagBox["\"Score Rotten Tomatoes\"",HoldForm],TraditionalForm],None}},Axes -> {False,False},
+FrameTicks -> {{Automatic,Automatic},{Automatic,Automatic}},DisplayFunction -> Identity],
+StandardForm],"Output",CellLabel -> "Out[59]= ",ExpressionUUID -> "9d8931fd-c146-4684-9feb-4ec7cf027511"]},
+Open],ExpressionUUID -> "f42245e5-fc29-4123-a4ff-93ad261afd95"],Cell[
+TextData[{"corr\[EAcute]lation"," ","observable"," ","entre"," ","la"," ","note"," ","du"," ","film"," ","et"," ","son"," ","succ\[EAcute]e","."}],
+"Text",ExpressionUUID -> "b5404b35-e0a8-495e-b791-d89aa414b3b1"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"ListPlot","[",RowBox[{RowBox[{"Tooltip","[",RowBox[{"Transpose","[",RowBox[
+{"{",RowBox[{RowBox[{"data","[",RowBox[{"[",RowBox[{"All",","," ","12"}],"]"}],"]"}],","," ",RowBox[
+{"data","[",RowBox[{"[",RowBox[{"All",","," ","5"}],"]"}],"]"}]}],"}"}],"]"}],"]"}],","," ","\n","  ",RowBox[
+{"PlotLabel"," ","\[Rule]"," ","\"Relation entre le temps et les recettes mondiales\""}],",","\n","\[NonBreakingSpace]\[NonBreakingSpace] ",RowBox[
+{"PlotStyle"," ","\[Rule]"," ",RowBox[{"AbsolutePointSize","[","8","]"}]}],",","\n","  ",RowBox[
+{"FrameLabel"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"\"Minutes\"",","," ","\"Recettes mondiales\""}],"}"}]}],",","\n","  ",RowBox[
+{"PlotTheme"," ","\[Rule]"," ","\"Detailed\""}],",","\n",RowBox[{"ImageSize"," ","\[Rule]"," ","Large"}]}],"\n","]"}]],
+"Input",CellLabel -> "In[56]:= ",ExpressionUUID -> "3871775d-f069-441d-a680-5d85c1865772"],Cell[
+BoxData[
+GraphicsBox[{{},{{TagBox[{Directive[PointSize[0.009166666666666668`],RGBColor[0.368417`,
+0.506779`,0.709798`],AbsoluteThickness[2],AbsolutePointSize[8]],PointBox[CompressedData[
+"1:eJxVVX1MzHEY/63SxprMeyVd0rJKKPKS7KSsRdqK0qvrRavFzmkyCt/ORqUXhpiok1hReiPlpZ3ej+R6WbLCUdP9YUprZd7G97nntz1u69pnz9vn+3lezjZGHrjfSBAExb8//h8+umjpv+9vY/rqrYDV+zjefeFlmQFLAf+yWnbRgAXA6vveSQbMwjmuklgqEQeDvVeXhv6ABXX7HLRDfKhZRj3mN9g3XE+jdqlbTyXGB4HdLiAY/aM4Tikwf0D5+Y7FlyPeC/6TJz0wHvxb0n2LEIeBf0cZvlcaybHu7PFimt9Ukd+BeoRynG0bcRuxjGPPVf4if9AvTOlZQfXx9VqQRfRkxYmn22l9Z8Vt1FMaAXr5HS2i/MePrTxH+YzPOnMP9YF6yoKoOsSQrzHsYy3NH16peILxsRzrDwQ8ov2qyfLGfDKej8W7lL/A+BBud+r7U036wXb4HHmOduCb4HRe7A/PzyajZnRRvVR3o2OxfhzHm+QWd9AO/LRpm+uIXkzjcbUJ/Xdzu/DpZRz6Qz1Ll47HyBf0n2AmD5Ef2Fd0bS+n+rscXijmBz0TzAtQX8O8v359sx/t8P6gnPw2zMf5SiPXOmmRD68ntTa37qHx06++N9N57W9rqKf6zN21vpnmP3XNrxXfA9jCyhYxg/codR5tpN8sfY0ZzosK6o0/Guuj8xo5d7IR84PeRtHGJYh5f1nkYCDG62I4fjs4G/sr41gwcXDvRn+w7xxep0Z+MG/h34LaqP4pzm4tdL5sPt6oMWAJ8HszndxE35s59kxD+T/bn4v7pIL3mi73eEH0FULkJzRkX5lx+sNmsm/q1XnW+H4V56vOC7n8Hu1cDxZqPyLqCfigKlfks4fn1/n9zCD9YQGJpzVUz/Gvo3Wkv+raGMduogf7YDSkpf0advyC86eK5/ai9MERus9PJxbdR33AXz71ToyHfK6f54nzBfv49XhqKdph/7T2h8+S/gmLtetL6P0ZzS6uo3w+DSwpoThC2dxA74nexh3nhcE9MDadFu8B6Nm97dYQ6gPvcWgx/u9eNbGpW3TeC3+ndlK9S5MqxP0B/x92jaX0PpvnHMJ6ErgHXlsKxH6D3cxH9pTOw0CPHvdVzfkxyXw3Dbl/TLbxkjiPoE90pm0V/f2SLO0txHzAR9qaVUrr+ScPoz4C9L/TdeaVrX8BYUeL5A=="]]},
+Function[Annotation[Slot[1],"Charting`Private`Tag#1"]]]},{TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{143.`,3.00478449`*^8}}]},RowBox[{"{",RowBox[{"143",",","300478449"}],"}"}]],
+Function[Annotation[Slot[1],{143,300478449},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{127.`,2.16385706`*^8}}]},RowBox[{"{",RowBox[{"127",",","216385706"}],"}"}]],
+Function[Annotation[Slot[1],{127,216385706},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{125.`,8.0250623`*^7}}]},RowBox[{"{",RowBox[{"125",",","80250623"}],"}"}]],
+Function[Annotation[Slot[1],{125,80250623},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{124.`,1.4296438`*^7}}]},RowBox[{"{",RowBox[{"124",",","14296438"}],"}"}]],
+Function[Annotation[Slot[1],{124,14296438},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{110.`,3.7962774`*^7}}]},RowBox[{"{",RowBox[{"110",",","37962774"}],"}"}]],
+Function[Annotation[Slot[1],{110,37962774},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{90.`,3.028102`*^7}}]},RowBox[{"{",RowBox[{"90",",","30281020"}],"}"}]],
+Function[Annotation[Slot[1],{90,30281020},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{88.`,274928.`}}]},RowBox[{"{",RowBox[{"88",",","274928"}],"}"}]],
+Function[Annotation[Slot[1],{88,274928},"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[
+{{126.`,4.11569241`*^8}}]},RowBox[{"{",RowBox[{"126",",","411569241"}],"}"}]],Function[
+Annotation[Slot[1],{126,411569241},"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[
+{{89.`,3.`*^7}}]},RowBox[{"{",RowBox[{"89",",","30000000"}],"}"}]],Function[Annotation[
+Slot[1],{89,30000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{126.`,2.66934688`*^8}}]},
+RowBox[{"{",RowBox[{"126",",","266934688"}],"}"}]],Function[Annotation[Slot[1],{126,266934688},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{76.`,5848204.`}}]},RowBox[
+{"{",RowBox[{"76",",","5848204"}],"}"}]],Function[Annotation[Slot[1],{76,5848204},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{121.`,3.36567158`*^8}}]},
+RowBox[{"{",RowBox[{"121",",","336567158"}],"}"}]],Function[Annotation[Slot[1],{121,336567158},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{125.`,2.38253988`*^8}}]},
+RowBox[{"{",RowBox[{"125",",","238253988"}],"}"}]],Function[Annotation[Slot[1],{125,238253988},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{97.`,1801972.`}}]},RowBox[
+{"{",RowBox[{"97",",","1801972"}],"}"}]],Function[Annotation[Slot[1],{97,1801972},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{120.`,1.31211377`*^8}}]},
+RowBox[{"{",RowBox[{"120",",","131211377"}],"}"}]],Function[Annotation[Slot[1],{120,131211377},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{104.`,2.96339528`*^8}}]},
+RowBox[{"{",RowBox[{"104",",","296339528"}],"}"}]],Function[Annotation[Slot[1],{104,296339528},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{117.`,1.55010032`*^8}}]},
+RowBox[{"{",RowBox[{"117",",","155010032"}],"}"}]],Function[Annotation[Slot[1],{117,155010032},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{121.`,8.25025036`*^8}}]},
+RowBox[{"{",RowBox[{"121",",","825025036"}],"}"}]],Function[Annotation[Slot[1],{121,825025036},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{103.`,1.79179718`*^8}}]},
+RowBox[{"{",RowBox[{"103",",","179179718"}],"}"}]],Function[Annotation[Slot[1],{103,179179718},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{134.`,4.07711549`*^8}}]},
+RowBox[{"{",RowBox[{"134",",","407711549"}],"}"}]],Function[Annotation[Slot[1],{134,407711549},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{138.`,2.45285165`*^8}}]},
+RowBox[{"{",RowBox[{"138",",","245285165"}],"}"}]],Function[Annotation[Slot[1],{138,245285165},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{124.`,5.4700105`*^7}}]},RowBox[
+{"{",RowBox[{"124",",","54700105"}],"}"}]],Function[Annotation[Slot[1],{124,54700105},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{127.`,7.88976453`*^8}}]},
+RowBox[{"{",RowBox[{"127",",","788976453"}],"}"}]],Function[Annotation[Slot[1],{127,788976453},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{104.`,8.2402379`*^7}}]},RowBox[
+{"{",RowBox[{"104",",","82402379"}],"}"}]],Function[Annotation[Slot[1],{104,82402379},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{113.`,1.31977904`*^8}}]},
+RowBox[{"{",RowBox[{"113",",","131977904"}],"}"}]],Function[Annotation[Slot[1],{113,131977904},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{97.`,5.6995646`*^7}}]},RowBox[
+{"{",RowBox[{"97",",","56995646"}],"}"}]],Function[Annotation[Slot[1],{97,56995646},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{121.`,2.30884728`*^8}}]},
+RowBox[{"{",RowBox[{"121",",","230884728"}],"}"}]],Function[Annotation[Slot[1],{121,230884728},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{140.`,3.75298946`*^8}}]},
+RowBox[{"{",RowBox[{"140",",","375298946"}],"}"}]],Function[Annotation[Slot[1],{140,375298946},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{106.`,3.33535934`*^8}}]},
+RowBox[{"{",RowBox[{"106",",","333535934"}],"}"}]],Function[Annotation[Slot[1],{106,333535934},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{104.`,4.60435291`*^8}}]},
+RowBox[{"{",RowBox[{"104",",","460435291"}],"}"}]],Function[Annotation[Slot[1],{104,460435291},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{154.`,3.91081192`*^8}}]},
+RowBox[{"{",RowBox[{"154",",","391081192"}],"}"}]],Function[Annotation[Slot[1],{154,391081192},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{110.`,2.28738393`*^8}}]},
+RowBox[{"{",RowBox[{"110",",","228738393"}],"}"}]],Function[Annotation[Slot[1],{110,228738393},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{139.`,8.94983373`*^8}}]},
+RowBox[{"{",RowBox[{"139",",","894983373"}],"}"}]],Function[Annotation[Slot[1],{139,894983373},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{92.`,3.01913131`*^8}}]},RowBox[
+{"{",RowBox[{"92",",","301913131"}],"}"}]],Function[Annotation[Slot[1],{92,301913131},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{126.`,5.85796247`*^8}}]},
+RowBox[{"{",RowBox[{"126",",","585796247"}],"}"}]],Function[Annotation[Slot[1],{126,585796247},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{112.`,2.64770996`*^8}}]},
+RowBox[{"{",RowBox[{"112",",","264770996"}],"}"}]],Function[Annotation[Slot[1],{112,264770996},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{152.`,1.007336937`*^9}}]},
+RowBox[{"{",RowBox[{"152",",","1007336937"}],"}"}]],Function[Annotation[Slot[1],{152,1007336937},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{103.`,1.0161493`*^7}}]},RowBox[
+{"{",RowBox[{"103",",","10161493"}],"}"}]],Function[Annotation[Slot[1],{103,10161493},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{162.`,1.85382813`*^8}}]},
+RowBox[{"{",RowBox[{"162",",","185382813"}],"}"}]],Function[Annotation[Slot[1],{162,185382813},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{107.`,3.73062864`*^8}}]},
+RowBox[{"{",RowBox[{"107",",","373062864"}],"}"}]],Function[Annotation[Slot[1],{107,373062864},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{124.`,6.23933331`*^8}}]},
+RowBox[{"{",RowBox[{"124",",","623933331"}],"}"}]],Function[Annotation[Slot[1],{124,623933331},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{81.`,1.0903312`*^7}}]},RowBox[
+{"{",RowBox[{"81",",","10903312"}],"}"}]],Function[Annotation[Slot[1],{81,10903312},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{115.`,4.49326618`*^8}}]},
+RowBox[{"{",RowBox[{"115",",","449326618"}],"}"}]],Function[Annotation[Slot[1],{115,449326618},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{131.`,3.5261669`*^8}}]},RowBox[
+{"{",RowBox[{"131",",","352616690"}],"}"}]],Function[Annotation[Slot[1],{131,352616690},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{114.`,2.37201172`*^8}}]},
+RowBox[{"{",RowBox[{"114",",","237201172"}],"}"}]],Function[Annotation[Slot[1],{114,237201172},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{124.`,3.70569774`*^8}}]},
+RowBox[{"{",RowBox[{"124",",","370569774"}],"}"}]],Function[Annotation[Slot[1],{124,370569774},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{96.`,1.3256393`*^8}}]},RowBox[
+{"{",RowBox[{"96",",","132563930"}],"}"}]],Function[Annotation[Slot[1],{96,132563930},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{143.`,1.518812988`*^9}}]},
+RowBox[{"{",RowBox[{"143",",","1518812988"}],"}"}]],Function[Annotation[Slot[1],{143,1518812988},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{136.`,7.57930663`*^8}}]},
+RowBox[{"{",RowBox[{"136",",","757930663"}],"}"}]],Function[Annotation[Slot[1],{136,757930663},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{164.`,1.085067637`*^9}}]},
+RowBox[{"{",RowBox[{"164",",","1085067637"}],"}"}]],Function[Annotation[Slot[1],{164,1085067637},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{130.`,1.215577205`*^9}}]},
+RowBox[{"{",RowBox[{"130",",","1215577205"}],"}"}]],Function[Annotation[Slot[1],{130,1215577205},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{143.`,6.70145518`*^8}}]},
+RowBox[{"{",RowBox[{"143",",","670145518"}],"}"}]],Function[Annotation[Slot[1],{143,670145518},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{126.`,4.14828246`*^8}}]},
+RowBox[{"{",RowBox[{"126",",","414828246"}],"}"}]],Function[Annotation[Slot[1],{126,414828246},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{112.`,6.4478314`*^8}}]},RowBox[
+{"{",RowBox[{"112",",","644783140"}],"}"}]],Function[Annotation[Slot[1],{112,644783140},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{136.`,7.14421503`*^8}}]},
+RowBox[{"{",RowBox[{"136",",","714421503"}],"}"}]],Function[Annotation[Slot[1],{136,714421503},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{142.`,7.08982323`*^8}}]},
+RowBox[{"{",RowBox[{"142",",","708982323"}],"}"}]],Function[Annotation[Slot[1],{142,708982323},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{132.`,7.460457`*^8}}]},RowBox[
+{"{",RowBox[{"132",",","746045700"}],"}"}]],Function[Annotation[Slot[1],{132,746045700},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{121.`,7.73350147`*^8}}]},
+RowBox[{"{",RowBox[{"121",",","773350147"}],"}"}]],Function[Annotation[Slot[1],{121,773350147},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{141.`,1.405018048`*^9}}]},
+RowBox[{"{",RowBox[{"141",",","1405018048"}],"}"}]],Function[Annotation[Slot[1],{141,1405018048},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{117.`,5.19311965`*^8}}]},
+RowBox[{"{",RowBox[{"117",",","519311965"}],"}"}]],Function[Annotation[Slot[1],{117,519311965},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{100.`,1.67882881`*^8}}]},
+RowBox[{"{",RowBox[{"100",",","167882881"}],"}"}]],Function[Annotation[Slot[1],{100,167882881},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{108.`,7.82612155`*^8}}]},
+RowBox[{"{",RowBox[{"108",",","782612155"}],"}"}]],Function[Annotation[Slot[1],{108,782612155},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{151.`,8.74362803`*^8}}]},
+RowBox[{"{",RowBox[{"151",",","874362803"}],"}"}]],Function[Annotation[Slot[1],{151,874362803},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{147.`,1.155046416`*^9}}]},
+RowBox[{"{",RowBox[{"147",",","1155046416"}],"}"}]],Function[Annotation[Slot[1],{147,1155046416},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{144.`,5.43934105`*^8}}]},
+RowBox[{"{",RowBox[{"144",",","543934105"}],"}"}]],Function[Annotation[Slot[1],{144,543934105},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{123.`,7.49200054`*^8}}]},
+RowBox[{"{",RowBox[{"123",",","749200054"}],"}"}]],Function[Annotation[Slot[1],{123,749200054},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{115.`,6.77796076`*^8}}]},
+RowBox[{"{",RowBox[{"115",",","677796076"}],"}"}]],Function[Annotation[Slot[1],{115,677796076},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{104.`,3.12336671`*^8}}]},
+RowBox[{"{",RowBox[{"104",",","312336671"}],"}"}]],Function[Annotation[Slot[1],{104,312336671},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{137.`,6.1917995`*^8}}]},RowBox[
+{"{",RowBox[{"137",",","619179950"}],"}"}]],Function[Annotation[Slot[1],{137,619179950},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{136.`,8.63756051`*^8}}]},
+RowBox[{"{",RowBox[{"136",",","863756051"}],"}"}]],Function[Annotation[Slot[1],{136,863756051},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{141.`,8.23970682`*^8}}]},
+RowBox[{"{",RowBox[{"141",",","823970682"}],"}"}]],Function[Annotation[Slot[1],{141,823970682},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{133.`,8.80166924`*^8}}]},
+RowBox[{"{",RowBox[{"133",",","880166924"}],"}"}]],Function[Annotation[Slot[1],{133,880166924},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{130.`,8.55301806`*^8}}]},
+RowBox[{"{",RowBox[{"130",",","855301806"}],"}"}]],Function[Annotation[Slot[1],{130,855301806},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{120.`,6.61324295`*^8}}]},
+RowBox[{"{",RowBox[{"120",",","661324295"}],"}"}]],Function[Annotation[Slot[1],{120,661324295},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{134.`,1.349926083`*^9}}]},
+RowBox[{"{",RowBox[{"134",",","1349926083"}],"}"}]],Function[Annotation[Slot[1],{134,1349926083},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{149.`,2.052415039`*^9}}]},
+RowBox[{"{",RowBox[{"149",",","2052415039"}],"}"}]],Function[Annotation[Slot[1],{149,2052415039},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{119.`,7.34546611`*^8}}]},
+RowBox[{"{",RowBox[{"119",",","734546611"}],"}"}]],Function[Annotation[Slot[1],{119,734546611},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{118.`,6.22674139`*^8}}]},
+RowBox[{"{",RowBox[{"118",",","622674139"}],"}"}]],Function[Annotation[Slot[1],{118,622674139},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{84.`,5.2390236`*^7}}]},RowBox[
+{"{",RowBox[{"84",",","52390236"}],"}"}]],Function[Annotation[Slot[1],{84,52390236},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{112.`,8.56085151`*^8}}]},
+RowBox[{"{",RowBox[{"112",",","856085151"}],"}"}]],Function[Annotation[Slot[1],{112,856085151},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{117.`,3.84298736`*^8}}]},
+RowBox[{"{",RowBox[{"117",",","384298736"}],"}"}]],Function[Annotation[Slot[1],{117,384298736},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{143.`,1.151961807`*^9}}]},
+RowBox[{"{",RowBox[{"143",",","1151961807"}],"}"}]],Function[Annotation[Slot[1],{143,1151961807},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{123.`,1.131416446`*^9}}]},
+RowBox[{"{",RowBox[{"123",",","1131416446"}],"}"}]],Function[Annotation[Slot[1],{123,1131416446},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{132.`,3.67799011`*^8}}]},
+RowBox[{"{",RowBox[{"132",",","367799011"}],"}"}]],Function[Annotation[Slot[1],{132,367799011},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{181.`,2.7994391`*^9}}]},RowBox[
+{"{",RowBox[{"181",",","2799439100"}],"}"}]],Function[Annotation[Slot[1],{181,2799439100},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{113.`,2.52442974`*^8}}]},
+RowBox[{"{",RowBox[{"113",",","252442974"}],"}"}]],Function[Annotation[Slot[1],{113,252442974},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{129.`,1.131927996`*^9}}]},
+RowBox[{"{",RowBox[{"129",",","1131927996"}],"}"}]],Function[Annotation[Slot[1],{129,1131927996},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{122.`,1.078958282`*^9}}]},
+RowBox[{"{",RowBox[{"122",",","1078958282"}],"}"}]],Function[Annotation[Slot[1],{122,1078958282},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{109.`,2.05372791`*^8}}]},
+RowBox[{"{",RowBox[{"109",",","205372791"}],"}"}]],Function[Annotation[Slot[1],{109,205372791},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{94.`,4.9169594`*^7}}]},RowBox[
+{"{",RowBox[{"94",",","49169594"}],"}"}]],Function[Annotation[Slot[1],{94,49169594},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{151.`,1.69601036`*^8}}]},
+RowBox[{"{",RowBox[{"151",",","169601036"}],"}"}]],Function[Annotation[Slot[1],{151,169601036},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{134.`,3.79751655`*^8}}]},
+RowBox[{"{",RowBox[{"134",",","379751655"}],"}"}]],Function[Annotation[Slot[1],{134,379751655},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{132.`,1.68717425`*^8}}]},
+RowBox[{"{",RowBox[{"132",",","168717425"}],"}"}]],Function[Annotation[Slot[1],{132,168717425},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{132.`,4.32243292`*^8}}]},
+RowBox[{"{",RowBox[{"132",",","432243292"}],"}"}]],Function[Annotation[Slot[1],{132,432243292},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{97.`,5.06863592`*^8}}]},RowBox[
+{"{",RowBox[{"97",",","506863592"}],"}"}]],Function[Annotation[Slot[1],{97,506863592},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{156.`,4.02064899`*^8}}]},
+RowBox[{"{",RowBox[{"156",",","402064899"}],"}"}]],Function[Annotation[Slot[1],{156,402064899},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{148.`,1.921847111`*^9}}]},
+RowBox[{"{",RowBox[{"148",",","1921847111"}],"}"}]],Function[Annotation[Slot[1],{148,1921847111},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{176.`,7.72245583`*^8}}]},
+RowBox[{"{",RowBox[{"176",",","772245583"}],"}"}]],Function[Annotation[Slot[1],{176,772245583},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{104.`,1.67460961`*^8}}]},
+RowBox[{"{",RowBox[{"104",",","167460961"}],"}"}]],Function[Annotation[Slot[1],{104,167460961},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{126.`,9.55775804`*^8}}]},
+RowBox[{"{",RowBox[{"126",",","955775804"}],"}"}]],Function[Annotation[Slot[1],{126,955775804},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{118.`,7.60928081`*^8}}]},
+RowBox[{"{",RowBox[{"118",",","760928081"}],"}"}]],Function[Annotation[Slot[1],{118,760928081},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{106.`,2.07557117`*^8}}]},
+RowBox[{"{",RowBox[{"106",",","207557117"}],"}"}]],Function[Annotation[Slot[1],{106,207557117},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{125.`,3.93252111`*^8}}]},
+RowBox[{"{",RowBox[{"125",",","393252111"}],"}"}]],Function[Annotation[Slot[1],{125,393252111},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{161.`,8.59208836`*^8}}]},
+RowBox[{"{",RowBox[{"161",",","859208836"}],"}"}]],Function[Annotation[Slot[1],{161,859208836},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{124.`,4.7607118`*^8}}]},RowBox[
+{"{",RowBox[{"124",",","476071180"}],"}"}]],Function[Annotation[Slot[1],{124,476071180},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{130.`,1.33838006`*^8}}]},
+RowBox[{"{",RowBox[{"130",",","133838006"}],"}"}]],Function[Annotation[Slot[1],{130,133838006},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{150.`,8.45555777`*^8}}]},
+RowBox[{"{",RowBox[{"150",",","845555777"}],"}"}]],Function[Annotation[Slot[1],{150,845555777},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{140.`,6.90516673`*^8}}]},
+RowBox[{"{",RowBox[{"140",",","690516673"}],"}"}]],Function[Annotation[Slot[1],{140,690516673},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{144.`,2.70633313`*^8}}]},
+RowBox[{"{",RowBox[{"144",",","270633313"}],"}"}]],Function[Annotation[Slot[1],{144,270633313},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{127.`,1.29288072`*^8}}]},
+RowBox[{"{",RowBox[{"127",",","129288072"}],"}"}]],Function[Annotation[Slot[1],{127,129288072},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{105.`,2.05873824`*^8}}]},
+RowBox[{"{",RowBox[{"105",",","205873824"}],"}"}]],Function[Annotation[Slot[1],{105,205873824},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{124.`,4.34336589`*^8}}]},
+RowBox[{"{",RowBox[{"124",",","434336589"}],"}"}]],Function[Annotation[Slot[1],{124,434336589},
+"Tooltip"]]],TagBox[TooltipBox[{Opacity[0.`],PointBox[{{116.`,9.6619699`*^7}}]},RowBox[
+{"{",RowBox[{"116",",","96619699"}],"}"}]],Function[Annotation[Slot[1],{116,96619699},
+"Tooltip"]]]}},{{},{}}},PlotRangePadding -> {{Scaled[0.02`],Scaled[0.02`]},{Scaled[
+0.02`],Scaled[0.05`]}},Frame -> {{True,True},{True,True}},PlotRange -> {{73.81250000000017`,181.`},{0,1.949176195`*^9}},
+ImageSize -> Large,Ticks -> {Automatic,Automatic},AxesOrigin -> {73.81250000000017`,0},
+PlotRangeClipping -> True,Method -> CompressedData["1:eJzNlmtMFFcUxwdFq8FXfQU1Gok2okltDYmNX7xF0BUF2bJg0mpih907cOXu3PXcGWXxm9VEjSZNJb5q6iNRU2v5UNFUU74Y335om4hafIEPkBQjRKNfRD13VpZ1WdbXfPAmO3tm7tzfOfd/T+acjFJRZAzWNE2m4iWfScvo03VXZHPqS0Mju5JJrx4IMLPMSFGz/fHi8+ucBmD1yBpPU1U1iVs2Eo1caug2t+YI2wzoEPZZYU7lQMWzLRHULeaPWzS2e5EH9FA588s806Kg+y0mTKNvkjA/QWMxBYnvQZYzHsWHNByNYmRVFAhbUq+QzKH2iaU6RjHYVPZDY57OJU3gaK5hUL8lkwak9jmflZVz/FkR1Xp5U3kCVEMw9TxuckgsxiuY+QEsFVIuiBBnJpWv7zuBVAZQaggI5tggBRSIAI2Kk4Ab4rqfBqlpJeWq0Ct9SrZszhPMhX3qdpEw410M686MAirLnVSKCPGpgpVKwW2LOvr4WBVl/XvuPgbh5cKKIIb2DNZRiQEeMFtJI0c8QDE8c3IEFwChrT/dm1x9hcCMra3b1n/VSODs2u0LDx1rJj0DKsYUrkCxZcxxvImff2pJy63pbQSer25v2L/5DoEjO2umnJh+0iW+1vxdrfagiYD9e11hSUYzgTE/1t3s7DjnEv/S0SezS9Y9IHD9i92H02uuEsj0pOz7/swFl/j712w8tKwVZe/Y9fnE2gk3CbCN2sFVK9zSv+jojdRbtfcJ7Coc/1v1L9cItI/Z8M+AmSdc4m8ZN/fy2AWYPzWlHT+fvIDnu+dGxmltYKs7fKYgoDnjPmHqz524//r2h6clx+8SqOiYqp3JwnOdNHpG25cH7rikCx33Z197wW3MywmjXqw6hYb2arjDn99UhaUK8zJi1JNXdeKiS/FPm/VZ7vCD/xH4uv7xN57axi7+/y7xRdrewcszHhIoz3nWsuYu5k1D/d+DGs7+4RJ/k7Yi+/iWFgLHHnVeqmy9TCB/5qKlF9MbXeLv82ZNanj4LwFH/ib87pRdP1+XWXntLfnRD7nqVnKxf2DmO/YkykO0RMyzTaercCqsL6hzHp2KWzZIGbpZRntzt3OHGr/GuxuBRmHIYkFEqopToEMFdii9VVH1ep7p53aARgs+enPcYw0GrK2R+p+kQXhzi/WOQY1WzoUA3LduUVksBFerhZm8fxjq5ILEpiDcpXNENZUR0SevE6LzeQHcKrPC3fNeHWLaHh+G7XzlnMv7rEuQVCOcjYYYDSzWuU0/1qhfApPUJTw="],
+GridLines -> {Automatic,Automatic},FrameStyle -> Automatic,GridLinesStyle -> Directive[
+GrayLevel[0.4`,0.5`],AbsoluteThickness[1],AbsoluteDashing[{1,2}]],AspectRatio -> NCache[
+Power[GoldenRatio,-1],0.6180339887498948`],AxesLabel -> {None,None},PlotLabel -> FormBox[
+"\"Relation entre le temps et les recettes mondiales\"",TraditionalForm],FrameLabel -> {{FormBox[
+TagBox["\"Recettes mondiales\"",HoldForm],TraditionalForm],None},{FormBox[TagBox[
+"\"Minutes\"",HoldForm],TraditionalForm],None}},Axes -> {False,False},FrameTicks -> {{Automatic,Automatic},{Automatic,Automatic}},
+DisplayFunction -> Identity],StandardForm],"Output",CellLabel -> "Out[56]= ",ExpressionUUID -> "d3206c07-3646-4e2f-90d0-2d0c22678694"]},
+Open],ExpressionUUID -> "06412e66-61b3-4fe1-bb25-a8e14841f0e2"],Cell[
+TextData[{"Pas"," ","de"," ","corr\[EAcute]lation"}],
+"Text",ExpressionUUID -> "cb2cfb7c-829e-4fc4-a0d1-e9b9b05dc9d8"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"ListPlot","[",RowBox[{RowBox[{"Tooltip","[",RowBox[{"Transpose","[",RowBox[
+{"{",RowBox[{RowBox[{"data","[",RowBox[{"[",RowBox[{"All",","," ","19"}],"]"}],"]"}],","," ",RowBox[
+{"data","[",RowBox[{"[",RowBox[{"All",","," ","6"}],"]"}],"]"}]}],"}"}],"]"}],"]"}],","," ","\n","  ",RowBox[
+{"PlotLabel"," ","\[Rule]"," ","\"Relation entre l'ann\[EAcute]e de sortie et les recettes au box-office \""}],",","\n","\[NonBreakingSpace]\[NonBreakingSpace] ",RowBox[
+{"PlotStyle"," ","\[Rule]"," ",RowBox[{"AbsolutePointSize","[","8","]"}]}],",","\n","  ",RowBox[
+{"FrameLabel"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"\"Ann\[EAcute]e\"",","," ","\"Recettes mondiales\""}],"}"}]}],",","\n","  ",RowBox[
+{"PlotTheme"," ","\[Rule]"," ","\"Detailed\""}],",","\n",RowBox[{"ImageSize"," ","\[Rule]"," ","Large"}]}],"\n","]"}]],
+"Input",CellLabel -> "In[60]:= ",ExpressionUUID -> "1a29b737-0e7a-4054-9a9a-76a33917ecb9"],Cell[
+BoxData[
+GraphicsBox[{{},{{TagBox[{Directive[PointSize[0.009166666666666668`],RGBColor[0.368417`,
+0.506779`,0.709798`],AbsoluteThickness[2],AbsolutePointSize[8]],PointBox[CompressedData[
+"1:eJx91F1IU2EYB/CDFyFUNyJEBaJQECO6KWK7WwTRhZjEhC4ErbZIGrVAYxeD3sVR/P6YkzPk5GabaVPDEXlZC28TpBsJYiHdeFt0WVLu/55n53k4czAOP56P857nvO9pu/fkdqTBMIyn//+H1+pvfyF4eKkERq9V/Rv+/HEE/gN/yLyAjWzVzzYU3AjPF5LwCTh8NQY3w70/bjBTvfaw7y7cCu80zcLn4HJ3F3wRNnct+Aoc2X7JrMzHsB/2DQzCQTi/NwPfzPLnhdXPmRzcntXPn2KuBObdVvshnd+JeCH+nNncXRa2mFMHk3AIPpY0mSk/5Kx/0Tt+By41vnFbfT+1AXeL9WuPfHrLnDpYgHud95VjpvvDqnzytcjX7zcs+oVF/UMxH+2OviE4KvKjzv7IM1N9VKw3BjdcGmOuBIrMxx+tMke21+F+0R9W/V+KLO63bea/1wtw3NvUr44pPyHWkxDzTIj7K7h5ZYyZ6uu4zb/ktpr9VmB+sKrnbYrzqd3XajHT88CqZWuRmfqbzvlcYs7vleBh0Q8Onu15x+K0n7W/3soz7zTdF/0sZt/AnMjX9ePwWssrZqofd+b3XsSXmWU/+t5OYx7x82m3jc1fU8zUL111+XRy3e3a+Ut75tfmo/ODF9a88zPepu8lnNucKLE47aeMmGedfpRvi7gtvud2vXzryHo6D7DaulxkPhNbgXO1/fwPkvN+ng=="]]},
+Function[Annotation[Slot[1],"Charting`Private`Tag#1"]]]},{TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1978.`,5.5`*^7}}]},RowBox[{"{",RowBox[{"1978",",","55000000"}],"}"}]],
+Function[Annotation[Slot[1],{1978,55000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1981.`,5.4`*^7}}]},RowBox[{"{",RowBox[{"1981",",","54000000"}],"}"}]],
+Function[Annotation[Slot[1],{1981,54000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1983.`,3.9`*^7}}]},RowBox[{"{",RowBox[{"1983",",","39000000"}],"}"}]],
+Function[Annotation[Slot[1],{1983,39000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1984.`,3.5`*^7}}]},RowBox[{"{",RowBox[{"1984",",","35000000"}],"}"}]],
+Function[Annotation[Slot[1],{1984,35000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1986.`,3.7`*^7}}]},RowBox[{"{",RowBox[{"1986",",","37000000"}],"}"}]],
+Function[Annotation[Slot[1],{1986,37000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1987.`,1.7`*^7}}]},RowBox[{"{",RowBox[{"1987",",","17000000"}],"}"}]],
+Function[Annotation[Slot[1],{1987,17000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1989.`,3000000.`}}]},RowBox[{"{",RowBox[{"1989",",","3000000"}],"}"}]],
+Function[Annotation[Slot[1],{1989,3000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1989.`,3.5`*^7}}]},RowBox[{"{",RowBox[{"1989",",","35000000"}],"}"}]],
+Function[Annotation[Slot[1],{1989,35000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1989.`,9000000.`}}]},RowBox[{"{",RowBox[{"1989",",","9000000"}],"}"}]],
+Function[Annotation[Slot[1],{1989,9000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1992.`,8.`*^7}}]},RowBox[{"{",RowBox[{"1992",",","80000000"}],"}"}]],
+Function[Annotation[Slot[1],{1992,80000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1993.`,5600000.`}}]},RowBox[{"{",RowBox[{"1993",",","5600000"}],"}"}]],
+Function[Annotation[Slot[1],{1993,5600000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1995.`,1.`*^8}}]},RowBox[{"{",RowBox[{"1995",",","100000000"}],"}"}]],
+Function[Annotation[Slot[1],{1995,100000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1997.`,1.25`*^8}}]},RowBox[{"{",RowBox[{"1997",",","125000000"}],"}"}]],
+Function[Annotation[Slot[1],{1997,125000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1997.`,1.6`*^7}}]},RowBox[{"{",RowBox[{"1997",",","16000000"}],"}"}]],
+Function[Annotation[Slot[1],{1997,16000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1998.`,4.5`*^7}}]},RowBox[{"{",RowBox[{"1998",",","45000000"}],"}"}]],
+Function[Annotation[Slot[1],{1998,45000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2000.`,7.5`*^7}}]},RowBox[{"{",RowBox[{"2000",",","75000000"}],"}"}]],
+Function[Annotation[Slot[1],{2000,75000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2002.`,5.4`*^7}}]},RowBox[{"{",RowBox[{"2002",",","54000000"}],"}"}]],
+Function[Annotation[Slot[1],{2002,54000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2002.`,1.39`*^8}}]},RowBox[{"{",RowBox[{"2002",",","139000000"}],"}"}]],
+Function[Annotation[Slot[1],{2002,139000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2003.`,7.8`*^7}}]},RowBox[{"{",RowBox[{"2003",",","78000000"}],"}"}]],
+Function[Annotation[Slot[1],{2003,78000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2003.`,1.1`*^8}}]},RowBox[{"{",RowBox[{"2003",",","110000000"}],"}"}]],
+Function[Annotation[Slot[1],{2003,110000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2003.`,1.37`*^8}}]},RowBox[{"{",RowBox[{"2003",",","137000000"}],"}"}]],
+Function[Annotation[Slot[1],{2003,137000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2004.`,3.3`*^7}}]},RowBox[{"{",RowBox[{"2004",",","33000000"}],"}"}]],
+Function[Annotation[Slot[1],{2004,33000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2004.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2004",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2004,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2004.`,1.`*^8}}]},RowBox[{"{",RowBox[{"2004",",","100000000"}],"}"}]],
+Function[Annotation[Slot[1],{2004,100000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2004.`,6.5`*^7}}]},RowBox[{"{",RowBox[{"2004",",","65000000"}],"}"}]],
+Function[Annotation[Slot[1],{2004,65000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2005.`,4.3`*^7}}]},RowBox[{"{",RowBox[{"2005",",","43000000"}],"}"}]],
+Function[Annotation[Slot[1],{2005,43000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2005.`,1.`*^8}}]},RowBox[{"{",RowBox[{"2005",",","100000000"}],"}"}]],
+Function[Annotation[Slot[1],{2005,100000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2005.`,1.5`*^8}}]},RowBox[{"{",RowBox[{"2005",",","150000000"}],"}"}]],
+Function[Annotation[Slot[1],{2005,150000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2005.`,1.`*^8}}]},RowBox[{"{",RowBox[{"2005",",","100000000"}],"}"}]],
+Function[Annotation[Slot[1],{2005,100000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2006.`,2.1`*^8}}]},RowBox[{"{",RowBox[{"2006",",","210000000"}],"}"}]],
+Function[Annotation[Slot[1],{2006,210000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2006.`,2.7`*^8}}]},RowBox[{"{",RowBox[{"2006",",","270000000"}],"}"}]],
+Function[Annotation[Slot[1],{2006,270000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2007.`,1.1`*^8}}]},RowBox[{"{",RowBox[{"2007",",","110000000"}],"}"}]],
+Function[Annotation[Slot[1],{2007,110000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2007.`,2.58`*^8}}]},RowBox[{"{",RowBox[{"2007",",","258000000"}],"}"}]],
+Function[Annotation[Slot[1],{2007,258000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2007.`,1.3`*^8}}]},RowBox[{"{",RowBox[{"2007",",","130000000"}],"}"}]],
+Function[Annotation[Slot[1],{2007,130000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2008.`,1.4`*^8}}]},RowBox[{"{",RowBox[{"2008",",","140000000"}],"}"}]],
+Function[Annotation[Slot[1],{2008,140000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2008.`,1.5`*^8}}]},RowBox[{"{",RowBox[{"2008",",","150000000"}],"}"}]],
+Function[Annotation[Slot[1],{2008,150000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2008.`,1.85`*^8}}]},RowBox[{"{",RowBox[{"2008",",","185000000"}],"}"}]],
+Function[Annotation[Slot[1],{2008,185000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2008.`,3.5`*^7}}]},RowBox[{"{",RowBox[{"2008",",","35000000"}],"}"}]],
+Function[Annotation[Slot[1],{2008,35000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2009.`,1.3`*^8}}]},RowBox[{"{",RowBox[{"2009",",","130000000"}],"}"}]],
+Function[Annotation[Slot[1],{2009,130000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2009.`,1.5`*^8}}]},RowBox[{"{",RowBox[{"2009",",","150000000"}],"}"}]],
+Function[Annotation[Slot[1],{2009,150000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2010.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2010",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2010,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2010.`,4.7`*^7}}]},RowBox[{"{",RowBox[{"2010",",","47000000"}],"}"}]],
+Function[Annotation[Slot[1],{2010,47000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2011.`,1.5`*^8}}]},RowBox[{"{",RowBox[{"2011",",","150000000"}],"}"}]],
+Function[Annotation[Slot[1],{2011,150000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2011.`,1.6`*^8}}]},RowBox[{"{",RowBox[{"2011",",","160000000"}],"}"}]],
+Function[Annotation[Slot[1],{2011,160000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2011.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2011",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2011,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2011.`,1.4`*^8}}]},RowBox[{"{",RowBox[{"2011",",","140000000"}],"}"}]],
+Function[Annotation[Slot[1],{2011,140000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2012.`,5.7`*^7}}]},RowBox[{"{",RowBox[{"2012",",","57000000"}],"}"}]],
+Function[Annotation[Slot[1],{2012,57000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2012.`,2.2`*^8}}]},RowBox[{"{",RowBox[{"2012",",","220000000"}],"}"}]],
+Function[Annotation[Slot[1],{2012,220000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2012.`,2.3`*^8}}]},RowBox[{"{",RowBox[{"2012",",","230000000"}],"}"}]],
+Function[Annotation[Slot[1],{2012,230000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2012.`,2.5`*^8}}]},RowBox[{"{",RowBox[{"2012",",","250000000"}],"}"}]],
+Function[Annotation[Slot[1],{2012,250000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2013.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2013",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2013,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2013.`,2.25`*^8}}]},RowBox[{"{",RowBox[{"2013",",","225000000"}],"}"}]],
+Function[Annotation[Slot[1],{2013,225000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2013.`,1.2`*^8}}]},RowBox[{"{",RowBox[{"2013",",","120000000"}],"}"}]],
+Function[Annotation[Slot[1],{2013,120000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2013.`,1.7`*^8}}]},RowBox[{"{",RowBox[{"2013",",","170000000"}],"}"}]],
+Function[Annotation[Slot[1],{2013,170000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2014.`,1.7`*^8}}]},RowBox[{"{",RowBox[{"2014",",","170000000"}],"}"}]],
+Function[Annotation[Slot[1],{2014,170000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2014.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2014",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2014,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2014.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2014",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2014,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2014.`,1.7`*^8}}]},RowBox[{"{",RowBox[{"2014",",","170000000"}],"}"}]],
+Function[Annotation[Slot[1],{2014,170000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2015.`,2.5`*^8}}]},RowBox[{"{",RowBox[{"2015",",","250000000"}],"}"}]],
+Function[Annotation[Slot[1],{2015,250000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2015.`,1.3`*^8}}]},RowBox[{"{",RowBox[{"2015",",","130000000"}],"}"}]],
+Function[Annotation[Slot[1],{2015,130000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2015.`,1.2`*^8}}]},RowBox[{"{",RowBox[{"2015",",","120000000"}],"}"}]],
+Function[Annotation[Slot[1],{2015,120000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2016.`,5.8`*^7}}]},RowBox[{"{",RowBox[{"2016",",","58000000"}],"}"}]],
+Function[Annotation[Slot[1],{2016,58000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2016.`,2.5`*^8}}]},RowBox[{"{",RowBox[{"2016",",","250000000"}],"}"}]],
+Function[Annotation[Slot[1],{2016,250000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2016.`,2.5`*^8}}]},RowBox[{"{",RowBox[{"2016",",","250000000"}],"}"}]],
+Function[Annotation[Slot[1],{2016,250000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2016.`,1.78`*^8}}]},RowBox[{"{",RowBox[{"2016",",","178000000"}],"}"}]],
+Function[Annotation[Slot[1],{2016,178000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2016.`,1.75`*^8}}]},RowBox[{"{",RowBox[{"2016",",","175000000"}],"}"}]],
+Function[Annotation[Slot[1],{2016,175000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2016.`,1.65`*^8}}]},RowBox[{"{",RowBox[{"2016",",","165000000"}],"}"}]],
+Function[Annotation[Slot[1],{2016,165000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2017.`,8.`*^7}}]},RowBox[{"{",RowBox[{"2017",",","80000000"}],"}"}]],
+Function[Annotation[Slot[1],{2017,80000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2017.`,9.7`*^7}}]},RowBox[{"{",RowBox[{"2017",",","97000000"}],"}"}]],
+Function[Annotation[Slot[1],{2017,97000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2017.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2017",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2017,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2017.`,1.49`*^8}}]},RowBox[{"{",RowBox[{"2017",",","149000000"}],"}"}]],
+Function[Annotation[Slot[1],{2017,149000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2017.`,1.75`*^8}}]},RowBox[{"{",RowBox[{"2017",",","175000000"}],"}"}]],
+Function[Annotation[Slot[1],{2017,175000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2017.`,1.8`*^8}}]},RowBox[{"{",RowBox[{"2017",",","180000000"}],"}"}]],
+Function[Annotation[Slot[1],{2017,180000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2017.`,3.`*^8}}]},RowBox[{"{",RowBox[{"2017",",","300000000"}],"}"}]],
+Function[Annotation[Slot[1],{2017,300000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2018.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2018",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2018,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2018.`,3.25`*^8}}]},RowBox[{"{",RowBox[{"2018",",","325000000"}],"}"}]],
+Function[Annotation[Slot[1],{2018,325000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2018.`,1.1`*^8}}]},RowBox[{"{",RowBox[{"2018",",","110000000"}],"}"}]],
+Function[Annotation[Slot[1],{2018,110000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2018.`,1.62`*^8}}]},RowBox[{"{",RowBox[{"2018",",","162000000"}],"}"}]],
+Function[Annotation[Slot[1],{2018,162000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2018.`,1.`*^7}}]},RowBox[{"{",RowBox[{"2018",",","10000000"}],"}"}]],
+Function[Annotation[Slot[1],{2018,10000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2018.`,1.`*^8}}]},RowBox[{"{",RowBox[{"2018",",","100000000"}],"}"}]],
+Function[Annotation[Slot[1],{2018,100000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2018.`,9.`*^7}}]},RowBox[{"{",RowBox[{"2018",",","90000000"}],"}"}]],
+Function[Annotation[Slot[1],{2018,90000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2018.`,1.6`*^8}}]},RowBox[{"{",RowBox[{"2018",",","160000000"}],"}"}]],
+Function[Annotation[Slot[1],{2018,160000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2019.`,1.52`*^8}}]},RowBox[{"{",RowBox[{"2019",",","152000000"}],"}"}]],
+Function[Annotation[Slot[1],{2019,152000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2019.`,1.`*^8}}]},RowBox[{"{",RowBox[{"2019",",","100000000"}],"}"}]],
+Function[Annotation[Slot[1],{2019,100000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2019.`,3.56`*^8}}]},RowBox[{"{",RowBox[{"2019",",","356000000"}],"}"}]],
+Function[Annotation[Slot[1],{2019,356000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2019.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2019",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2019,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2019.`,1.6`*^8}}]},RowBox[{"{",RowBox[{"2019",",","160000000"}],"}"}]],
+Function[Annotation[Slot[1],{2019,160000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2019.`,5.5`*^7}}]},RowBox[{"{",RowBox[{"2019",",","55000000"}],"}"}]],
+Function[Annotation[Slot[1],{2019,55000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2020.`,8.45`*^7}}]},RowBox[{"{",RowBox[{"2020",",","84500000"}],"}"}]],
+Function[Annotation[Slot[1],{2020,84500000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2020.`,6.7`*^7}}]},RowBox[{"{",RowBox[{"2020",",","67000000"}],"}"}]],
+Function[Annotation[Slot[1],{2020,67000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2020.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2020",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2020,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2021.`,2.475`*^8}}]},RowBox[{"{",RowBox[{"2021",",","247500000"}],"}"}]],
+Function[Annotation[Slot[1],{2021,247500000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2021.`,1.85`*^8}}]},RowBox[{"{",RowBox[{"2021",",","185000000"}],"}"}]],
+Function[Annotation[Slot[1],{2021,185000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2021.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2021",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2021,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2021.`,1.1`*^8}}]},RowBox[{"{",RowBox[{"2021",",","110000000"}],"}"}]],
+Function[Annotation[Slot[1],{2021,110000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2021.`,2.362`*^8}}]},RowBox[{"{",RowBox[{"2021",",","236200000"}],"}"}]],
+Function[Annotation[Slot[1],{2021,236200000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2021.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2021",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2021,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2022.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2022",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2022,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2022.`,7.5`*^7}}]},RowBox[{"{",RowBox[{"2022",",","75000000"}],"}"}]],
+Function[Annotation[Slot[1],{2022,75000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2022.`,2.945`*^8}}]},RowBox[{"{",RowBox[{"2022",",","294500000"}],"}"}]],
+Function[Annotation[Slot[1],{2022,294500000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2022.`,2.5`*^8}}]},RowBox[{"{",RowBox[{"2022",",","250000000"}],"}"}]],
+Function[Annotation[Slot[1],{2022,250000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2022.`,9.`*^7}}]},RowBox[{"{",RowBox[{"2022",",","90000000"}],"}"}]],
+Function[Annotation[Slot[1],{2022,90000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2022.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2022",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2022,200000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2022.`,2.5`*^8}}]},RowBox[{"{",RowBox[{"2022",",","250000000"}],"}"}]],
+Function[Annotation[Slot[1],{2022,250000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2023.`,2.`*^8}}]},RowBox[{"{",RowBox[{"2023",",","200000000"}],"}"}]],
+Function[Annotation[Slot[1],{2023,200000000},"Tooltip"]]]}},{{},{}}},PlotRangePadding -> {{Scaled[
+0.02`],Scaled[0.02`]},{Scaled[0.02`],Scaled[0.05`]}},Frame -> {{True,True},{True,True}},
+PlotRange -> {{1977.041666666671`,2024.`},{0,3.56`*^8}},ImageSize -> Large,Ticks -> {Automatic,Automatic},
+AxesOrigin -> {1977.041666666671`,0},PlotRangeClipping -> True,Method -> CompressedData[
+"1:eJzNlmtMFFcUxwdFq8FXfQU1Gok2okltDYmNX7xF0BUF2bJg0mpih907cOXu3PXcGWXxm9VEjSZNJb5q6iNRU2v5UNFUU74Y335om4hafIEPkBQjRKNfRD13VpZ1WdbXfPAmO3tm7tzfOfd/T+acjFJRZAzWNE2m4iWfScvo03VXZHPqS0Mju5JJrx4IMLPMSFGz/fHi8+ucBmD1yBpPU1U1iVs2Eo1caug2t+YI2wzoEPZZYU7lQMWzLRHULeaPWzS2e5EH9FA588s806Kg+y0mTKNvkjA/QWMxBYnvQZYzHsWHNByNYmRVFAhbUq+QzKH2iaU6RjHYVPZDY57OJU3gaK5hUL8lkwak9jmflZVz/FkR1Xp5U3kCVEMw9TxuckgsxiuY+QEsFVIuiBBnJpWv7zuBVAZQaggI5tggBRSIAI2Kk4Ab4rqfBqlpJeWq0Ct9SrZszhPMhX3qdpEw410M686MAirLnVSKCPGpgpVKwW2LOvr4WBVl/XvuPgbh5cKKIIb2DNZRiQEeMFtJI0c8QDE8c3IEFwChrT/dm1x9hcCMra3b1n/VSODs2u0LDx1rJj0DKsYUrkCxZcxxvImff2pJy63pbQSer25v2L/5DoEjO2umnJh+0iW+1vxdrfagiYD9e11hSUYzgTE/1t3s7DjnEv/S0SezS9Y9IHD9i92H02uuEsj0pOz7/swFl/j712w8tKwVZe/Y9fnE2gk3CbCN2sFVK9zSv+jojdRbtfcJ7Coc/1v1L9cItI/Z8M+AmSdc4m8ZN/fy2AWYPzWlHT+fvIDnu+dGxmltYKs7fKYgoDnjPmHqz524//r2h6clx+8SqOiYqp3JwnOdNHpG25cH7rikCx33Z197wW3MywmjXqw6hYb2arjDn99UhaUK8zJi1JNXdeKiS/FPm/VZ7vCD/xH4uv7xN57axi7+/y7xRdrewcszHhIoz3nWsuYu5k1D/d+DGs7+4RJ/k7Yi+/iWFgLHHnVeqmy9TCB/5qKlF9MbXeLv82ZNanj4LwFH/ib87pRdP1+XWXntLfnRD7nqVnKxf2DmO/YkykO0RMyzTaercCqsL6hzHp2KWzZIGbpZRntzt3OHGr/GuxuBRmHIYkFEqopToEMFdii9VVH1ep7p53aARgs+enPcYw0GrK2R+p+kQXhzi/WOQY1WzoUA3LduUVksBFerhZm8fxjq5ILEpiDcpXNENZUR0SevE6LzeQHcKrPC3fNeHWLaHh+G7XzlnMv7rEuQVCOcjYYYDSzWuU0/1qhfApPUJTw="],
+GridLines -> {Automatic,Automatic},FrameStyle -> Automatic,GridLinesStyle -> Directive[
+GrayLevel[0.4`,0.5`],AbsoluteThickness[1],AbsoluteDashing[{1,2}]],AspectRatio -> NCache[
+Power[GoldenRatio,-1],0.6180339887498948`],AxesLabel -> {None,None},PlotLabel -> FormBox[
+"\"Relation entre l'ann\[EAcute]e de sortie et les recettes au box-office \"",TraditionalForm],
+FrameLabel -> {{FormBox[TagBox["\"Recettes mondiales\"",HoldForm],TraditionalForm],None},{FormBox[
+TagBox["\"Ann\[EAcute]e\"",HoldForm],TraditionalForm],None}},Axes -> {False,False},
+FrameTicks -> {{Automatic,Automatic},{Automatic,Automatic}},DisplayFunction -> Identity],
+StandardForm],"Output",CellLabel -> "Out[60]= ",ExpressionUUID -> "f634927b-11ac-4ee7-877f-9652fc90fc07"]},
+Open],ExpressionUUID -> "a0e188b1-6e5f-48fe-a9b5-fca294ed5e4b"],Cell[
+TextData[{"Pas"," ","de"," ","corr\[EAcute]lation"," "}],
+"Text",ExpressionUUID -> "3e71ab70-fcf8-4841-951d-82cc5b52900e"]},Open],ExpressionUUID -> "be17838e-7782-473c-92f8-a801d19ed099"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Sana",StyleBox[RowBox[{" "," "}]],"suite",StyleBox[RowBox[{" "," "," "}]]}],
+"Title",ExpressionUUID -> "1f030b50-2245-4243-9dda-9e0cef667835"],Cell[
+TextData[
+{"J'ai"," ","voulu"," ","ici"," ","faire"," ","une"," ","r\[EAcute]gression"," ","lin\[EAcute]aire",StyleBox[
+RowBox[{","," "}]],"consisterait"," ","\[AGrave]"," ","tracer"," ","une"," ","droite"," ","qui",StyleBox[
+RowBox[{" ","\""}]],"\[EAcute]pouse",StyleBox[RowBox[{"\""," "}]],"au"," ","mieux"," ","la"," ","tendance"," ","g\[EAcute]n\[EAcute]rale"," ","des"," ","points","."}],
+"Text",ExpressionUUID -> "13fedc7a-7cca-4742-b14c-181e5a7c3100"],Cell[
+BoxData[RowBox[
+{"ListPlot","[",RowBox[{RowBox[{"Tooltip","[",RowBox[{"Transpose","[",RowBox[{"{",RowBox[
+{RowBox[{"data","[",RowBox[{"[",RowBox[{"All",","," ","6"}],"]"}],"]"}],","," ",RowBox[
+{"data","[",RowBox[{"[",RowBox[{"All",","," ","5"}],"]"}],"]"}]}],"}"}],"]"}],"]"}],","," ","\n","  ",RowBox[
+{"PlotLabel"," ","\[Rule]"," ","\"Relation entre le budget et les recettes mondiales\""}],","," ","\n","  ",RowBox[
+{"FrameLabel"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"\"Budget\"",","," ","\"Recettes mondiales\""}],"}"}]}],","," ","\n","  ",RowBox[
+{"Epilog"," ","\[Rule]"," ",RowBox[{"{",RowBox[{"Red",","," ",RowBox[{"Line","[",RowBox[
+{RowBox[{RowBox[{RowBox[{"LinearModelFit","[",RowBox[{RowBox[{"data","[",RowBox[{"[",RowBox[
+{"All",","," ",RowBox[{"{",RowBox[{"6",","," ","5"}],"}"}]}],"]"}],"]"}],","," ","x",","," ","x"}],"]"}],"[","\"Function\"","]"}],"[","x","]"}],","," ",RowBox[
+{"{",RowBox[{"x",","," ",RowBox[{"Min","[",RowBox[{"data","[",RowBox[{"[",RowBox[
+{"All",","," ","6"}],"]"}],"]"}],"]"}],","," ",RowBox[{"Max","[",RowBox[{"data","[",RowBox[
+{"[",RowBox[{"All",","," ","6"}],"]"}],"]"}],"]"}]}],"}"}]}],"]"}]}],"}"}]}],","," ","\n","  ",RowBox[
+{"PlotTheme"," ","\[Rule]"," ","\"Detailed\""}]}],"]"}]],"Input",CellLabel -> "In[61]:= ",
+ExpressionUUID -> "7c2930f5-fa55-4557-a6e4-aad72f7ae5da"],Cell[
+BoxData[TemplateBox[
+{"LinearModelFit","desmat","\"Unable to construct a numeric design matrix. Nominal variables may need to be specified, or non-numeric entries for numeric variables may need to be replaced.\"",2,61,18,18710585432179510433,"Local"},
+"MessageTemplate"],StandardForm],"MSG","Message",ExpressionUUID -> "fa54edaa-e1a6-4f8e-83b1-aee74e5b3d2e"],Cell[
+BoxData[
+GraphicsBox[{{},{{TagBox[{Directive[PointSize[0.009166666666666668`],RGBColor[0.368417`,
+0.506779`,0.709798`],AbsoluteThickness[2]],PointBox[CompressedData["1:eJxVlHlQzGEYx39TNI7I5KyUFg1TrCMqwmyuMTmacTWlqFSjCZUjR453V6h0qChTKBW6T21yZGu7NmHFhCkpGfYPo2OaMq7R8/xeM4+d2fnMM+/zPr/vc70Sn6CtfnqCIIQM/4Hw61gW5TSMvh5dCVBofhIJ3B7/NAftqmsK4C+zmYlohxYzoKpwbSDaKVlyYLGlKfoJvnbBeP6q8xTaXt3rkaqGCfS+m2HEfbQjrL2RDtdFf60xfkdm21Ik3vPYgZzlshMZ/iYZGJpqdA9tv2c3gBt6/PPRZuEHkQNnHJHWR88Da+Ub0tDO7IpH/8ac//LtvHgyA8j64tOBBiFJjTz/BGC0xOO2k1ivFODKBZtRP9NtR393xcoCPM86fhbjr54cxfXeHSbLCDjXQPXPC7kt1jPhTyzWy/mYqM9AHg7sPTH/EvXvHXMhj+u/BVSk7lbS8yr3rjK0S0Zh33YVhTxEfR+mFgN1+10qqP7SqLVivMjqQtDnL81v4npuAm1e/ynh/YL82MZ1R6vp9/fZXMb+MNW4O3A+sHvkc9rf9FzvvTTe8iCTO/S+9tSKf/qxPhrHazVobwm4gPz41Jf6m0obH/D5yAT2sxHl5L4w9/n6fKJXkB6aIsbXk2Id9xmlpvH8c4EvXtxqRXtsINSBbYtJqufzBH2UeS6x0ZL4MnMj8xbM90gL3h969l3N5/Y6sLW+Upzn32uygMZb7NXEZmdTnOtoviZmEmoLik7HeuovX2TYQPQIvRU9r2k9PY0Hquj39bz18bvCpGzIl3m2baX32bu28U003og5di/RljjAXLNN3UtVmF9iO8bZ1bcN9TD/PKx36DzbWrqfM7pulKIdYInz92bocA3NL7LnsQbvW6ixf4/9YhtpfIPZjk18P3GvXINOa3i/Ye6YvrxcTeKpFsaZY/4ysz0w56o416sdZJ6Zm9UnsZ7vXEAvO5AeW8P14hx2Ov+MIPvCXALOafj3r2J9v31RkvlSlflYi/XJt4B3gX3Qa9eS+0K39ddyXj8gS5O3faL9fNQ/tZDOa9Dgey3XC+8CW/x5ItrsuNUV4LeTYdl4ruyPw/2wOnSRxpumtce6qUzk2L8v0RlKsn/Cx7fTs6i/h0JdSfddN8MO54XJ5uKe6BsMVdD6vlyT2U77N6dWv4H3A9/LGjaIeaQrY/BduPk7rJnOV3ZgQT2t549ZVdlUj1FMcAWdv9WrUjX03HCd1yN+ju/52xZdGo1vOcn2nz/2z2vZlVp63ztSUkz3wdLiFe4JU9vivsrqolAPMw1Gbj7cXUnnuXnx6GSnv3e3BUI="]]},
+Function[Annotation[Slot[1],"Charting`Private`Tag#1"]]]},{TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.5`*^7,3.00478449`*^8}}]},RowBox[{"{",RowBox[{"55000000",",","300478449"}],"}"}]],
+Function[Annotation[Slot[1],{55000000,300478449},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.4`*^7,2.16385706`*^8}}]},RowBox[{"{",RowBox[{"54000000",",","216385706"}],"}"}]],
+Function[Annotation[Slot[1],{54000000,216385706},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.9`*^7,8.0250623`*^7}}]},RowBox[{"{",RowBox[{"39000000",",","80250623"}],"}"}]],
+Function[Annotation[Slot[1],{39000000,80250623},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.5`*^7,1.4296438`*^7}}]},RowBox[{"{",RowBox[{"35000000",",","14296438"}],"}"}]],
+Function[Annotation[Slot[1],{35000000,14296438},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.7`*^7,3.7962774`*^7}}]},RowBox[{"{",RowBox[{"37000000",",","37962774"}],"}"}]],
+Function[Annotation[Slot[1],{37000000,37962774},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.7`*^7,3.028102`*^7}}]},RowBox[{"{",RowBox[{"17000000",",","30281020"}],"}"}]],
+Function[Annotation[Slot[1],{17000000,30281020},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3000000.`,274928.`}}]},RowBox[{"{",RowBox[{"3000000",",","274928"}],"}"}]],
+Function[Annotation[Slot[1],{3000000,274928},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{3.5`*^7,4.11569241`*^8}}]},RowBox[{"{",RowBox[{"35000000",",","411569241"}],"}"}]],
+Function[Annotation[Slot[1],{35000000,411569241},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{9000000.`,3.`*^7}}]},RowBox[{"{",RowBox[{"9000000",",","30000000"}],"}"}]],
+Function[Annotation[Slot[1],{9000000,30000000},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{8.`*^7,2.66934688`*^8}}]},RowBox[{"{",RowBox[{"80000000",",","266934688"}],"}"}]],
+Function[Annotation[Slot[1],{80000000,266934688},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5600000.`,5848204.`}}]},RowBox[{"{",RowBox[{"5600000",",","5848204"}],"}"}]],
+Function[Annotation[Slot[1],{5600000,5848204},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.`*^8,3.36567158`*^8}}]},RowBox[{"{",RowBox[{"100000000",",","336567158"}],"}"}]],
+Function[Annotation[Slot[1],{100000000,336567158},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.25`*^8,2.38253988`*^8}}]},RowBox[{"{",RowBox[{"125000000",",","238253988"}],"}"}]],
+Function[Annotation[Slot[1],{125000000,238253988},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.6`*^7,1801972.`}}]},RowBox[{"{",RowBox[{"16000000",",","1801972"}],"}"}]],
+Function[Annotation[Slot[1],{16000000,1801972},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.5`*^7,1.31211377`*^8}}]},RowBox[{"{",RowBox[{"45000000",",","131211377"}],"}"}]],
+Function[Annotation[Slot[1],{45000000,131211377},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{7.5`*^7,2.96339528`*^8}}]},RowBox[{"{",RowBox[{"75000000",",","296339528"}],"}"}]],
+Function[Annotation[Slot[1],{75000000,296339528},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{5.4`*^7,1.55010032`*^8}}]},RowBox[{"{",RowBox[{"54000000",",","155010032"}],"}"}]],
+Function[Annotation[Slot[1],{54000000,155010032},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.39`*^8,8.25025036`*^8}}]},RowBox[{"{",RowBox[{"139000000",",","825025036"}],"}"}]],
+Function[Annotation[Slot[1],{139000000,825025036},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{7.8`*^7,1.79179718`*^8}}]},RowBox[{"{",RowBox[{"78000000",",","179179718"}],"}"}]],
+Function[Annotation[Slot[1],{78000000,179179718},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.1`*^8,4.07711549`*^8}}]},RowBox[{"{",RowBox[{"110000000",",","407711549"}],"}"}]],
+Function[Annotation[Slot[1],{110000000,407711549},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.37`*^8,2.45285165`*^8}}]},RowBox[{"{",RowBox[{"137000000",",","245285165"}],"}"}]],
+Function[Annotation[Slot[1],{137000000,245285165},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{3.3`*^7,5.4700105`*^7}}]},RowBox[{"{",RowBox[{"33000000",",","54700105"}],"}"}]],
+Function[Annotation[Slot[1],{33000000,54700105},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.`*^8,7.88976453`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","788976453"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,788976453},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.`*^8,8.2402379`*^7}}]},RowBox[{"{",RowBox[{"100000000",",","82402379"}],"}"}]],
+Function[Annotation[Slot[1],{100000000,82402379},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{6.5`*^7,1.31977904`*^8}}]},RowBox[{"{",RowBox[{"65000000",",","131977904"}],"}"}]],
+Function[Annotation[Slot[1],{65000000,131977904},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{4.3`*^7,5.6995646`*^7}}]},RowBox[{"{",RowBox[{"43000000",",","56995646"}],"}"}]],
+Function[Annotation[Slot[1],{43000000,56995646},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.`*^8,2.30884728`*^8}}]},RowBox[{"{",RowBox[{"100000000",",","230884728"}],"}"}]],
+Function[Annotation[Slot[1],{100000000,230884728},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.5`*^8,3.75298946`*^8}}]},RowBox[{"{",RowBox[{"150000000",",","375298946"}],"}"}]],
+Function[Annotation[Slot[1],{150000000,375298946},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.`*^8,3.33535934`*^8}}]},RowBox[{"{",RowBox[{"100000000",",","333535934"}],"}"}]],
+Function[Annotation[Slot[1],{100000000,333535934},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.1`*^8,4.60435291`*^8}}]},RowBox[{"{",RowBox[{"210000000",",","460435291"}],"}"}]],
+Function[Annotation[Slot[1],{210000000,460435291},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.7`*^8,3.91081192`*^8}}]},RowBox[{"{",RowBox[{"270000000",",","391081192"}],"}"}]],
+Function[Annotation[Slot[1],{270000000,391081192},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.1`*^8,2.28738393`*^8}}]},RowBox[{"{",RowBox[{"110000000",",","228738393"}],"}"}]],
+Function[Annotation[Slot[1],{110000000,228738393},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.58`*^8,8.94983373`*^8}}]},RowBox[{"{",RowBox[{"258000000",",","894983373"}],"}"}]],
+Function[Annotation[Slot[1],{258000000,894983373},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.3`*^8,3.01913131`*^8}}]},RowBox[{"{",RowBox[{"130000000",",","301913131"}],"}"}]],
+Function[Annotation[Slot[1],{130000000,301913131},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.4`*^8,5.85796247`*^8}}]},RowBox[{"{",RowBox[{"140000000",",","585796247"}],"}"}]],
+Function[Annotation[Slot[1],{140000000,585796247},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.5`*^8,2.64770996`*^8}}]},RowBox[{"{",RowBox[{"150000000",",","264770996"}],"}"}]],
+Function[Annotation[Slot[1],{150000000,264770996},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.85`*^8,1.007336937`*^9}}]},RowBox[{"{",RowBox[{"185000000",",","1007336937"}],"}"}]],
+Function[Annotation[Slot[1],{185000000,1007336937},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{3.5`*^7,1.0161493`*^7}}]},RowBox[{"{",RowBox[{"35000000",",","10161493"}],"}"}]],
+Function[Annotation[Slot[1],{35000000,10161493},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.3`*^8,1.85382813`*^8}}]},RowBox[{"{",RowBox[{"130000000",",","185382813"}],"}"}]],
+Function[Annotation[Slot[1],{130000000,185382813},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.5`*^8,3.73062864`*^8}}]},RowBox[{"{",RowBox[{"150000000",",","373062864"}],"}"}]],
+Function[Annotation[Slot[1],{150000000,373062864},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,6.23933331`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","623933331"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,623933331},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{4.7`*^7,1.0903312`*^7}}]},RowBox[{"{",RowBox[{"47000000",",","10903312"}],"}"}]],
+Function[Annotation[Slot[1],{47000000,10903312},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.5`*^8,4.49326618`*^8}}]},RowBox[{"{",RowBox[{"150000000",",","449326618"}],"}"}]],
+Function[Annotation[Slot[1],{150000000,449326618},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.6`*^8,3.5261669`*^8}}]},RowBox[{"{",RowBox[{"160000000",",","352616690"}],"}"}]],
+Function[Annotation[Slot[1],{160000000,352616690},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,2.37201172`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","237201172"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,237201172},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.4`*^8,3.70569774`*^8}}]},RowBox[{"{",RowBox[{"140000000",",","370569774"}],"}"}]],
+Function[Annotation[Slot[1],{140000000,370569774},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{5.7`*^7,1.3256393`*^8}}]},RowBox[{"{",RowBox[{"57000000",",","132563930"}],"}"}]],
+Function[Annotation[Slot[1],{57000000,132563930},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.2`*^8,1.518812988`*^9}}]},RowBox[{"{",RowBox[{"220000000",",","1518812988"}],"}"}]],
+Function[Annotation[Slot[1],{220000000,1518812988},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.3`*^8,7.57930663`*^8}}]},RowBox[{"{",RowBox[{"230000000",",","757930663"}],"}"}]],
+Function[Annotation[Slot[1],{230000000,757930663},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.5`*^8,1.085067637`*^9}}]},RowBox[{"{",RowBox[{"250000000",",","1085067637"}],"}"}]],
+Function[Annotation[Slot[1],{250000000,1085067637},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,1.215577205`*^9}}]},RowBox[{"{",RowBox[{"200000000",",","1215577205"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,1215577205},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.25`*^8,6.70145518`*^8}}]},RowBox[{"{",RowBox[{"225000000",",","670145518"}],"}"}]],
+Function[Annotation[Slot[1],{225000000,670145518},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.2`*^8,4.14828246`*^8}}]},RowBox[{"{",RowBox[{"120000000",",","414828246"}],"}"}]],
+Function[Annotation[Slot[1],{120000000,414828246},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.7`*^8,6.4478314`*^8}}]},RowBox[{"{",RowBox[{"170000000",",","644783140"}],"}"}]],
+Function[Annotation[Slot[1],{170000000,644783140},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.7`*^8,7.14421503`*^8}}]},RowBox[{"{",RowBox[{"170000000",",","714421503"}],"}"}]],
+Function[Annotation[Slot[1],{170000000,714421503},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,7.08982323`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","708982323"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,708982323},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,7.460457`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","746045700"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,746045700},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.7`*^8,7.73350147`*^8}}]},RowBox[{"{",RowBox[{"170000000",",","773350147"}],"}"}]],
+Function[Annotation[Slot[1],{170000000,773350147},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.5`*^8,1.405018048`*^9}}]},RowBox[{"{",RowBox[{"250000000",",","1405018048"}],"}"}]],
+Function[Annotation[Slot[1],{250000000,1405018048},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.3`*^8,5.19311965`*^8}}]},RowBox[{"{",RowBox[{"130000000",",","519311965"}],"}"}]],
+Function[Annotation[Slot[1],{130000000,519311965},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.2`*^8,1.67882881`*^8}}]},RowBox[{"{",RowBox[{"120000000",",","167882881"}],"}"}]],
+Function[Annotation[Slot[1],{120000000,167882881},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{5.8`*^7,7.82612155`*^8}}]},RowBox[{"{",RowBox[{"58000000",",","782612155"}],"}"}]],
+Function[Annotation[Slot[1],{58000000,782612155},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.5`*^8,8.74362803`*^8}}]},RowBox[{"{",RowBox[{"250000000",",","874362803"}],"}"}]],
+Function[Annotation[Slot[1],{250000000,874362803},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.5`*^8,1.155046416`*^9}}]},RowBox[{"{",RowBox[{"250000000",",","1155046416"}],"}"}]],
+Function[Annotation[Slot[1],{250000000,1155046416},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.78`*^8,5.43934105`*^8}}]},RowBox[{"{",RowBox[{"178000000",",","543934105"}],"}"}]],
+Function[Annotation[Slot[1],{178000000,543934105},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.75`*^8,7.49200054`*^8}}]},RowBox[{"{",RowBox[{"175000000",",","749200054"}],"}"}]],
+Function[Annotation[Slot[1],{175000000,749200054},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.65`*^8,6.77796076`*^8}}]},RowBox[{"{",RowBox[{"165000000",",","677796076"}],"}"}]],
+Function[Annotation[Slot[1],{165000000,677796076},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{8.`*^7,3.12336671`*^8}}]},RowBox[{"{",RowBox[{"80000000",",","312336671"}],"}"}]],
+Function[Annotation[Slot[1],{80000000,312336671},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{9.7`*^7,6.1917995`*^8}}]},RowBox[{"{",RowBox[{"97000000",",","619179950"}],"}"}]],
+Function[Annotation[Slot[1],{97000000,619179950},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.`*^8,8.63756051`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","863756051"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,863756051},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.49`*^8,8.23970682`*^8}}]},RowBox[{"{",RowBox[{"149000000",",","823970682"}],"}"}]],
+Function[Annotation[Slot[1],{149000000,823970682},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.75`*^8,8.80166924`*^8}}]},RowBox[{"{",RowBox[{"175000000",",","880166924"}],"}"}]],
+Function[Annotation[Slot[1],{175000000,880166924},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.8`*^8,8.55301806`*^8}}]},RowBox[{"{",RowBox[{"180000000",",","855301806"}],"}"}]],
+Function[Annotation[Slot[1],{180000000,855301806},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{3.`*^8,6.61324295`*^8}}]},RowBox[{"{",RowBox[{"300000000",",","661324295"}],"}"}]],
+Function[Annotation[Slot[1],{300000000,661324295},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,1.349926083`*^9}}]},RowBox[{"{",RowBox[{"200000000",",","1349926083"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,1349926083},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{3.25`*^8,2.052415039`*^9}}]},RowBox[{"{",RowBox[{"325000000",",","2052415039"}],"}"}]],
+Function[Annotation[Slot[1],{325000000,2052415039},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.1`*^8,7.34546611`*^8}}]},RowBox[{"{",RowBox[{"110000000",",","734546611"}],"}"}]],
+Function[Annotation[Slot[1],{110000000,734546611},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.62`*^8,6.22674139`*^8}}]},RowBox[{"{",RowBox[{"162000000",",","622674139"}],"}"}]],
+Function[Annotation[Slot[1],{162000000,622674139},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.`*^7,5.2390236`*^7}}]},RowBox[{"{",RowBox[{"10000000",",","52390236"}],"}"}]],
+Function[Annotation[Slot[1],{10000000,52390236},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.`*^8,8.56085151`*^8}}]},RowBox[{"{",RowBox[{"100000000",",","856085151"}],"}"}]],
+Function[Annotation[Slot[1],{100000000,856085151},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{9.`*^7,3.84298736`*^8}}]},RowBox[{"{",RowBox[{"90000000",",","384298736"}],"}"}]],
+Function[Annotation[Slot[1],{90000000,384298736},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{1.6`*^8,1.151961807`*^9}}]},RowBox[{"{",RowBox[{"160000000",",","1151961807"}],"}"}]],
+Function[Annotation[Slot[1],{160000000,1151961807},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.52`*^8,1.131416446`*^9}}]},RowBox[{"{",RowBox[{"152000000",",","1131416446"}],"}"}]],
+Function[Annotation[Slot[1],{152000000,1131416446},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.`*^8,3.67799011`*^8}}]},RowBox[{"{",RowBox[{"100000000",",","367799011"}],"}"}]],
+Function[Annotation[Slot[1],{100000000,367799011},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{3.56`*^8,2.7994391`*^9}}]},RowBox[{"{",RowBox[{"356000000",",","2799439100"}],"}"}]],
+Function[Annotation[Slot[1],{356000000,2799439100},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,2.52442974`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","252442974"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,252442974},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.6`*^8,1.131927996`*^9}}]},RowBox[{"{",RowBox[{"160000000",",","1131927996"}],"}"}]],
+Function[Annotation[Slot[1],{160000000,1131927996},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{5.5`*^7,1.078958282`*^9}}]},RowBox[{"{",RowBox[{"55000000",",","1078958282"}],"}"}]],
+Function[Annotation[Slot[1],{55000000,1078958282},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{8.45`*^7,2.05372791`*^8}}]},RowBox[{"{",RowBox[{"84500000",",","205372791"}],"}"}]],
+Function[Annotation[Slot[1],{84500000,205372791},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{6.7`*^7,4.9169594`*^7}}]},RowBox[{"{",RowBox[{"67000000",",","49169594"}],"}"}]],
+Function[Annotation[Slot[1],{67000000,49169594},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.`*^8,1.69601036`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","169601036"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,169601036},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.475`*^8,3.79751655`*^8}}]},RowBox[{"{",RowBox[{"247500000",",","379751655"}],"}"}]],
+Function[Annotation[Slot[1],{247500000,379751655},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.85`*^8,1.68717425`*^8}}]},RowBox[{"{",RowBox[{"185000000",",","168717425"}],"}"}]],
+Function[Annotation[Slot[1],{185000000,168717425},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,4.32243292`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","432243292"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,432243292},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.1`*^8,5.06863592`*^8}}]},RowBox[{"{",RowBox[{"110000000",",","506863592"}],"}"}]],
+Function[Annotation[Slot[1],{110000000,506863592},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.362`*^8,4.02064899`*^8}}]},RowBox[{"{",RowBox[{"236200000",",","402064899"}],"}"}]],
+Function[Annotation[Slot[1],{236200000,402064899},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,1.921847111`*^9}}]},RowBox[{"{",RowBox[{"200000000",",","1921847111"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,1921847111},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,7.72245583`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","772245583"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,772245583},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{7.5`*^7,1.67460961`*^8}}]},RowBox[{"{",RowBox[{"75000000",",","167460961"}],"}"}]],
+Function[Annotation[Slot[1],{75000000,167460961},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.945`*^8,9.55775804`*^8}}]},RowBox[{"{",RowBox[{"294500000",",","955775804"}],"}"}]],
+Function[Annotation[Slot[1],{294500000,955775804},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.5`*^8,7.60928081`*^8}}]},RowBox[{"{",RowBox[{"250000000",",","760928081"}],"}"}]],
+Function[Annotation[Slot[1],{250000000,760928081},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{9.`*^7,2.07557117`*^8}}]},RowBox[{"{",RowBox[{"90000000",",","207557117"}],"}"}]],
+Function[Annotation[Slot[1],{90000000,207557117},"Tooltip"]]],TagBox[TooltipBox[{Opacity[
+0.`],PointBox[{{2.`*^8,3.93252111`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","393252111"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,393252111},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.5`*^8,8.59208836`*^8}}]},RowBox[{"{",RowBox[{"250000000",",","859208836"}],"}"}]],
+Function[Annotation[Slot[1],{250000000,859208836},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,4.7607118`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","476071180"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,476071180},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.25`*^8,1.33838006`*^8}}]},RowBox[{"{",RowBox[{"125000000",",","133838006"}],"}"}]],
+Function[Annotation[Slot[1],{125000000,133838006},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.5`*^8,8.45555777`*^8}}]},RowBox[{"{",RowBox[{"250000000",",","845555777"}],"}"}]],
+Function[Annotation[Slot[1],{250000000,845555777},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.`*^8,6.90516673`*^8}}]},RowBox[{"{",RowBox[{"100000000",",","690516673"}],"}"}]],
+Function[Annotation[Slot[1],{100000000,690516673},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.`*^8,2.70633313`*^8}}]},RowBox[{"{",RowBox[{"200000000",",","270633313"}],"}"}]],
+Function[Annotation[Slot[1],{200000000,270633313},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{1.2`*^8,1.29288072`*^8}}]},RowBox[{"{",RowBox[{"120000000",",","129288072"}],"}"}]],
+Function[Annotation[Slot[1],{120000000,129288072},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.198`*^8,2.05873824`*^8}}]},RowBox[{"{",RowBox[{"219800000",",","205873824"}],"}"}]],
+Function[Annotation[Slot[1],{219800000,205873824},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{2.05`*^8,4.34336589`*^8}}]},RowBox[{"{",RowBox[{"205000000",",","434336589"}],"}"}]],
+Function[Annotation[Slot[1],{205000000,434336589},"Tooltip"]]],TagBox[TooltipBox[
+{Opacity[0.`],PointBox[{{8.`*^7,9.6619699`*^7}}]},RowBox[{"{",RowBox[{"80000000",",","96619699"}],"}"}]],
+Function[Annotation[Slot[1],{80000000,96619699},"Tooltip"]]]}},{{},{}}},{DisplayFunction -> Identity,DisplayFunction -> Identity,AspectRatio -> NCache[
+Power[GoldenRatio,-1],0.6180339887498948`],Axes -> {False,False},AxesLabel -> {None,None},AxesOrigin -> {0,0},RuleDelayed[
+DisplayFunction,Identity],Epilog -> CompressedData["1:eJxtVntQVGUUv3vvLvt+IC95GEthIspLNoRc8sZDwGQoCQcIQTQ2z8jsyu7C7pjjbI4VMFDNOJYNWIypZNOgE4STpYHr0FZjJb1tClcngWIAGxpSJ2zvtzoT537/fHfu7577O+/znYTtts0WlmEYhzRwbAKH08IJb4rAsbkoL9/WaLODJPACzP0jKC4n4taGPJvbInwPHuRf3b1P9fZS27MNjRvAabEv0rBIHwytK+Lg5sxEKMI9t9Zy8J7vdw2Wjypn4e5LPinGdZEstCy/wiCcP2hiIbIgn8W4hZOAWfuVBPOMpDAwmyHFPIS/StO6FPM83caAx/s55mEGLkqhJ3pSj3FHBQMd5irMz/j/lkFLlz4c81c55HDMlanD8olzDMztixX5e7yPhSbjqBzbv9MthWLfSWqcZ/NzlVj+n2IFaK6tzsDyaSekMGLoU2Hc9UoI5KaViuLjTFZAyvBb2H6+fV4CJe/mcdivC3+qofDbkDRafJ6omcR550fHODg9+qvIX+NrLDx2qkHEL/C4ZV4ttv/yrAL2d9VG0uTPV/vDsHzlAQ08c6opFuNjUQaYaCyLosWnqvCoSO/FbXq4VFP5CMaPfSqHVd8t4Hwx6yoV8Eb7Hw/S7B+I8OF646+GqGHynMpMq+cKbReuH6L3yBmNmsb/zV6zKD5Cvg660pdj/pWXWDDUnRDxCzwxqb4YzLOzTQl/eaQRNP7w5x4S1b8Qh1R7JLaHH2rg4Ir3Bq4HZiZOC+b1L1dje178UAu9MSkpGP/ghg6aL7/P0+xpNjuLsd5HQQvTXTdXYHndCjn8MPIR7gvPQoIKErutD9Pwu6ZDyTS9mVl5VFw67FpN4+F2LE2l+TU0dr6clvetS+YeoNn/wmmJqN/ZZg4+HjxO5e8/s8xEww3dPxVg3NCtgjdHdhlx/ZRYVTB4rRf7xfd/r4SpSksSbd7G+48swfIxPhn0zYwn0uIWNvZ8JpZ/1a+APV/G4blH7NEUt2C/mENnVdD32+01GH/HHwpydpeoHgS9XnPLk1hvbF0YrK+t2EObG/0bfaswPtWrhF/4ZbjvPK8fZqAG4qlz7+3REOyvZ+NWGcxOj4v6WujHr9tP4nwxW/RK2KfenU/jv548JerfhOyIElXgbc3anBxTZk5GejotIrW31KKbUrDgk59dWBPZGL44XIY701irlIHrXK5oY9iywMHZgmm8ARC9molYXNlXO4Z0MN5xVDRZhEna1KjD8oSnZr83mpa5ifgs3FG8MVwHXMg8viEIT5G+007Dy1rluNPIjV7P38E3d89gZyiY78xn0zrwqR+rRZNOqIB/Q+tw3Ihefedu0U0m8BzYm4UrKRjPwm1xtA1m0HQbT2TC83iSRdQ5QiUN25NW0vjr2xIMtAnV+tmAaAPwR2uhZ3sh9ovXZmug1HEd54tMkP5NF2SL8fLAkyGHQ1hy3cGzXFiRNzRbdzjBZg1CwfX3/m/3MEIlfCgFK9ktCdP/4Ho3aREC/wfxpfxl"],Frame -> {{True,True},{True,True}},FrameLabel -> {{FormBox[
+TagBox["\"Recettes mondiales\"",HoldForm],TraditionalForm],None},{FormBox[TagBox[
+"\"Budget\"",HoldForm],TraditionalForm],None}},FrameStyle -> Automatic,FrameTicks -> {{Automatic,Automatic},{Automatic,Automatic}},GridLines -> {Automatic,Automatic},GridLinesStyle -> Directive[
+GrayLevel[0.4`,0.5`],AbsoluteThickness[1],AbsoluteDashing[{1,2}]],Method -> CompressedData[
+"1:eJzNlmtMFFcUxwdFq8FXfQU1Gok2okltDYmNX7xF0BUF2bJg0mpih907cOXu3PXcGWXxm9VEjSZNJb5q6iNRU2v5UNFUU74Y335om4hafIEPkBQjRKNfRD13VpZ1WdbXfPAmO3tm7tzfOfd/T+acjFJRZAzWNE2m4iWfScvo03VXZHPqS0Mju5JJrx4IMLPMSFGz/fHi8+ucBmD1yBpPU1U1iVs2Eo1caug2t+YI2wzoEPZZYU7lQMWzLRHULeaPWzS2e5EH9FA588s806Kg+y0mTKNvkjA/QWMxBYnvQZYzHsWHNByNYmRVFAhbUq+QzKH2iaU6RjHYVPZDY57OJU3gaK5hUL8lkwak9jmflZVz/FkR1Xp5U3kCVEMw9TxuckgsxiuY+QEsFVIuiBBnJpWv7zuBVAZQaggI5tggBRSIAI2Kk4Ab4rqfBqlpJeWq0Ct9SrZszhPMhX3qdpEw410M686MAirLnVSKCPGpgpVKwW2LOvr4WBVl/XvuPgbh5cKKIIb2DNZRiQEeMFtJI0c8QDE8c3IEFwChrT/dm1x9hcCMra3b1n/VSODs2u0LDx1rJj0DKsYUrkCxZcxxvImff2pJy63pbQSer25v2L/5DoEjO2umnJh+0iW+1vxdrfagiYD9e11hSUYzgTE/1t3s7DjnEv/S0SezS9Y9IHD9i92H02uuEsj0pOz7/swFl/j712w8tKwVZe/Y9fnE2gk3CbCN2sFVK9zSv+jojdRbtfcJ7Coc/1v1L9cItI/Z8M+AmSdc4m8ZN/fy2AWYPzWlHT+fvIDnu+dGxmltYKs7fKYgoDnjPmHqz524//r2h6clx+8SqOiYqp3JwnOdNHpG25cH7rikCx33Z197wW3MywmjXqw6hYb2arjDn99UhaUK8zJi1JNXdeKiS/FPm/VZ7vCD/xH4uv7xN57axi7+/y7xRdrewcszHhIoz3nWsuYu5k1D/d+DGs7+4RJ/k7Yi+/iWFgLHHnVeqmy9TCB/5qKlF9MbXeLv82ZNanj4LwFH/ib87pRdP1+XWXntLfnRD7nqVnKxf2DmO/YkykO0RMyzTaercCqsL6hzHp2KWzZIGbpZRntzt3OHGr/GuxuBRmHIYkFEqopToEMFdii9VVH1ep7p53aARgs+enPcYw0GrK2R+p+kQXhzi/WOQY1WzoUA3LduUVksBFerhZm8fxjq5ILEpiDcpXNENZUR0SevE6LzeQHcKrPC3fNeHWLaHh+G7XzlnMv7rEuQVCOcjYYYDSzWuU0/1qhfApPUJTw="],PlotLabel -> FormBox[
+"\"Relation entre le budget et les recettes mondiales\"",TraditionalForm],PlotRange -> {{0,3.56`*^8},{0,1.949176195`*^9}},PlotRangeClipping -> True,PlotRangePadding -> {{Scaled[
+0.02`],Scaled[0.02`]},{Scaled[0.02`],Scaled[0.05`]}},Ticks -> {Automatic,Automatic}}],
+StandardForm],"Output",CellLabel -> "Out[61]= ",ExpressionUUID -> "6240e786-49b5-470a-b777-f88e76c80233"],Cell[
+TextData[
+{"J'aurais"," ","voulu"," ","observer"," ","des"," ","clusters",StyleBox[RowBox[{","," "}]],"ou"," ","faire"," ","des"," ","graphiques"," ","sur"," ","plusieurs"," ","dimensions",StyleBox[
+RowBox[{","," "}]],"mais"," ","je"," ","n'ai"," ","pas"," ","trouv\[EAcute]"," ","de"," ","piste"," ","int\[EAcute]ressante","."}],
+"Text",ExpressionUUID -> "fc98541a-a81e-48ee-b2f3-77ab28b5dacb"],Cell[
+BoxData[""],
+"Input",ExpressionUUID -> "d7f9d2e1-10ea-47d2-be80-78a80dcf7ad4"]},Open],ExpressionUUID -> "9bb26c78-0da5-4cf1-8e8a-c2e35c88743b"]},
+StyleDefinitions -> "Default.nb",FrontEndVersion -> "14. for Wolfram Cloud 1.68 (February 7, 2024)"]
