@@ -14,7 +14,7 @@
 
 ![Comparaison Box-Office et rentabilité DC vs Marvel](images/dc_vs_marvel_overview.png)
 
-> **Ce que ce graphique prouve :** Positionnement de chaque film par rapport au seuil de rentabilité *Break-Even* (`2,5×` le budget de production) et comparaison médiane vs moyenne (qui corrige l'effet des blockbusters extrêmes). **Conclusion :** **Marvel** surpasse **DC** à la fois en régularité (**66,7 %** de films rentables contre **43,9 %**) et en recette médiane (**531,6 M\$** vs **266,9 M\$**, soit le double), démontrant la valeur d'un univers cinématographique structuré (MCU).
+> Positionnement de chaque film par rapport au seuil de rentabilité *Break-Even* (`2,5×` le budget de production) et comparaison médiane vs moyenne (qui corrige l'effet des blockbusters extrêmes). **Conclusion :** **Marvel** surpasse **DC** à la fois en régularité (**66,7 %** de films rentables contre **43,9 %**) et en recette médiane (**531,6 M\$** vs **266,9 M\$**, soit le double), démontrant la valeur d'un univers cinématographique structuré (MCU).
 <!-- PORTFOLIO-HIGHLIGHTS:END -->
 
 
