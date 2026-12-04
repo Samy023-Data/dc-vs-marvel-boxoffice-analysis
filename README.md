@@ -1,5 +1,21 @@
 # Analyse Box-Office : DC vs Marvel (1978–2024)
 
+<!-- PORTFOLIO-HIGHLIGHTS:START -->
+![Python](https://img.shields.io/badge/Python-Pandas%20%2B%20Matplotlib-3776AB?logo=python&logoColor=white) ![Wolfram](https://img.shields.io/badge/Wolfram-Mathematica-DD1100?logo=wolframmathematica&logoColor=white)
+
+## Chiffres clés (113 films DC & Marvel, 1978–2024)
+
+| Franchise | Films | Box-office cumulé | Recette médiane | Recette moyenne | Taux de rentabilité (≥ 2,5× budget) | Note Rotten Tomatoes moy. |
+|---|---|---|---|---|---|---|
+| **Marvel** | **72** | **44,75 Md$** | **531,6 M$** | **621,6 M$** | **66,7 %** | **65,2 / 100** |
+| **DC** | **41** | **15,14 Md$** | **266,9 M$** | **369,2 M$** | **43,9 %** | **57,6 / 100** |
+
+## Aperçu visuel (Rentabilité & Performance Box-Office)
+
+![Comparaison Box-Office et rentabilité DC vs Marvel](images/dc_vs_marvel_overview.png)
+<!-- PORTFOLIO-HIGHLIGHTS:END -->
+
+
 Étude comparative des performances commerciales et critiques de **113 films DC et Marvel** sortis entre 1978 et 2024, initialement réalisée sous **Wolfram Mathematica** (`analyse_dc_marvel.nb`) et complétée par une implémentation **Python** (`analyse_dc_marvel.ipynb` + script CLI autonome) pour une exécution et une lecture immédiates sur GitHub ou Google Colab.
 
 ## Axes d'analyse
